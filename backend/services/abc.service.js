@@ -17,7 +17,7 @@ async function feedABC() {
         // description: no hay,
         content: item.contentSnippet ?? "",
         url: item.link ?? "",
-    }));
+    })).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 module.exports = { feedABC };

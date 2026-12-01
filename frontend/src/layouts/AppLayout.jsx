@@ -1,17 +1,19 @@
 import { Outlet } from "react-router";
-import Header from "./header/Header";
 import Footer from "./footer/Footer";
+import Header from "./header/Header.jsx"
 
 function AppLayout() {
+
     return (
-        <>
-            <Header/>
-            <main>
-                <Outlet />
+        < >
+            <Header />
+            <main >
+                <Outlet /> 
+                {/* Renderiza a los children de AppLayout que están en router.js */}
             </main>
-            <Footer/>
+            <Footer />
         </>
     );
 }
 
-export default AppLayout
+export default AppLayout;
