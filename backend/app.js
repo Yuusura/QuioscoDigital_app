@@ -17,12 +17,12 @@ const veinteMinutosRouter = require("./routes/veinteMinutos.route.js");
 app.use(express.json());
 app.use("/api/mongo", mongoRouter);
 app.use("/api/supabase", supabaseRouter);
-app.use("/api/elpais", elPaisRouter);
-app.use("/api/elmundo", elMundoRouter);
-app.use("/api/eldiario", elDiarioRouter);
+app.use("/api/el-pais", elPaisRouter);
+app.use("/api/el-mundo", elMundoRouter);
+app.use("/api/el-diario", elDiarioRouter);
 app.use("/api/abc", abcRouter);
-app.use("/api/lavanguardia", laVanguardiaRouter);
-app.use("/api/veinteminutos", veinteMinutosRouter);
+app.use("/api/la-vanguardia", laVanguardiaRouter);
+app.use("/api/veinte-minutos", veinteMinutosRouter);
 
 
 connectMongo()
