@@ -17,7 +17,7 @@ async function feedLaVanguardia() {
         description: item.contentSnippet ?? "",
         content: item["content:encoded"] ?? "",
         url: item.link ?? "",
-    }));
+    })).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 

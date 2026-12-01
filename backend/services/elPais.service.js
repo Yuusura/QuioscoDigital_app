@@ -17,7 +17,7 @@ async function feedElPais() {
         description: item.contentSnippet ?? "",
         content: item["content:encodedSnippet"] ?? "",
         url: item.link ?? "",
-    }));
+    })).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 module.exports = { feedElPais };

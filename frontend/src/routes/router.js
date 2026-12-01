@@ -12,6 +12,14 @@ export const router = createBrowserRouter([
     lazy: lazyPage(() => import("../pages/login/Login.page.jsx")),
   },
   {
+    path: "/logout",
+    lazy: lazyPage(() => import("../pages/logout/Logout.page.jsx")),
+  },
+  {
+    path: "/register",
+    lazy: lazyPage(() => import("../pages/register/Register.page.jsx")),
+  },
+  {
     Component: AppLayout,
     children: [
       {
