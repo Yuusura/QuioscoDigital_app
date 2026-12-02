@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
-import Footer from "./footer/Footer";
-import Header from "./header/Header.jsx"
+import Footer from "../components/UI/footer/Footer";
+import Header from "../components/UI/header/Header"
 
 function AppLayout() {
 
@@ -8,7 +8,7 @@ function AppLayout() {
         < >
             <Header />
             <main >
-                <Outlet /> 
+                <Outlet />
                 {/* Renderiza a los children de AppLayout que están en router.js */}
             </main>
             <Footer />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router"
-import getNewspaperByName from "../../services/newspaper.service";
+import { getNewspaperByName } from "../../services/newspaper.service";
+import NewsDetails from "../../components/main/NewsDetails";
 
 export default function Newspaper() {
     const { newspaper } = useParams();
@@ -28,12 +29,7 @@ export default function Newspaper() {
                         ? "cargando"
                         :
                         news.map(oneNew => (
-                            <div>
-                                <h1>{oneNew.title}</h1>
-                                <h2>{oneNew.description}</h2>
-                                <h3>{oneNew.date}</h3>
-                                <h3>Leer más</h3>
-                            </div>
+                            <NewsDetails oneNew={oneNew} />
                         ))
                 }
             </main>
