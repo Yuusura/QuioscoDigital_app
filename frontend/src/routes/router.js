@@ -14,6 +14,7 @@ export const router = createBrowserRouter([
   {
     path: "/logout",
     lazy: lazyPage(() => import("../pages/logout/Logout.page.jsx")),
+    
   },
   {
     path: "/register",
@@ -27,15 +28,11 @@ export const router = createBrowserRouter([
         lazy: lazyPage(() => import("../pages/home/Home.page.jsx")),
       },
       {
-        path: "saved",
+        path: "/saved",
         lazy: lazyPage(() => import("../pages/saved/Saved.page.jsx")),
       },
       {
-        path: "for-you",
-        lazy: lazyPage(() => import("../pages/forYou/ForYou.page.jsx")),
-      },
-      {
-        path: ":newspaper",
+        path: "/:newspaper",
         lazy: lazyPage(() => import("../pages/newspaper/Newspaper.page.jsx")),
       },
     ],

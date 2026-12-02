@@ -1,11 +1,10 @@
-import { NavLink } from "react-router";
+import { NavLink } from "react-router"
 
-export default function Header() {
+export default function Menu() {
     return (
         <>
             <NavLink to="/" >Inicio</NavLink>
             <NavLink to="/saved" >Guardados</NavLink>
-            <NavLink to="/for-you" >Para ti</NavLink>
             <NavLink to="/abc" >ABC</NavLink>
             <NavLink to="/el-diario" >El Diario</NavLink>
             <NavLink to="/el-pais" >El País</NavLink>
