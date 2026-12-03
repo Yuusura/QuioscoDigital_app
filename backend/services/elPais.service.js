@@ -9,6 +9,7 @@ async function feedElPais() {
     return feed.items.map((item) => ({
         id: item.guid || item.link,
         source: "EL PAÍS",
+        logo: "http://localhost:3000/assets/el-pais-logo-png.png",
         date: item.pubDate ?? "",
         author: item.creator ?? "",
         title: item.title ?? "",

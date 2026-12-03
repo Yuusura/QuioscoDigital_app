@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router"
-import { getNewspaperByName } from "../../services/newspaper.service";
-import NewsDetails from "../../components/main/NewsDetails";
+import { loadSingleNews } from "../../services/newspaper.service";
+import NewsList from "../../components/main/NewsList";
 
 export default function Newspaper() {
     const { newspaper } = useParams();
@@ -12,7 +12,7 @@ export default function Newspaper() {
     useEffect(() => {
         async function loadAllNews() {
 
-            const data = await getNewspaperByName(newspaper)
+            const data = await loadSingleNews(newspaper)
             setnews(data)
             setLoading(false)
         }
@@ -23,14 +23,10 @@ export default function Newspaper() {
     return (
         <>
             <main>
-                Soy el Newspaper: {newspaper}
                 {
                     loading
                         ? "cargando"
-                        :
-                        news.map(oneNew => (
-                            <NewsDetails oneNew={oneNew} />
-                        ))
+                        : <NewsList news={news} />
                 }
             </main>
         </>

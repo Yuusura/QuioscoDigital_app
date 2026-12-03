@@ -9,6 +9,7 @@ async function feedLaVanguardia() {
     return feed.items.map((item) => ({
         id: item.guid || item.link,
         source: "LA VANGUARDIA",
+        logo: "http://localhost:3000/assets/la-vanguardia-logo-png.png",
         date: item.pubDate ?? "",
         author: item.creator ?? "",
         title: (item.title ?? ""),

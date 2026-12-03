@@ -1,8 +1,9 @@
 const express = require("express");
 const router = express.Router();
 
-const { allNewspapersNews } = require("../controllers/allNewspaper.controller.js");
+const { getAllNewspapers, getSingleNewspaper } = require("../controllers/allNewspaper.controller.js");
 
-router.get("/", allNewspapersNews);
+router.get("/", getAllNewspapers);
+router.get("/:newspaperName", getSingleNewspaper);
 
 module.exports = router;

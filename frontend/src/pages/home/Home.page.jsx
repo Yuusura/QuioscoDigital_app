@@ -1,36 +1,27 @@
 import { useEffect, useState } from "react";
-import { getAllNewspapers } from "../../services/newspaper.service.js";
-import NewsDetails from "../../components/main/NewsDetails";
+import { loadNews } from "../../services/newspaper.service.js";
+import NewsList from "../../components/main/NewsList";
 
 export default function Home() {
-    const [news, setnews] = useState([])
-    const [loading, setLoading] = useState(true)
+  const [news, setnews] = useState([]);
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    async function loadAllNews() {
+      const data = await loadNews();
+      setnews(data);
+      setLoading(false);
+    }
+    loadAllNews();
+  }, []);
 
-    useEffect(() => {
-        async function loadAllNews() {
-
-            const data = await getAllNewspapers()
-            setnews(data)
-            setLoading(false)
-        }
-        loadAllNews()
-
-    }, [])
-
-    return (
-        <>
-            <main>
-                Inicio
-                {
-                    loading
-                        ? "cargando"
-                        :
-                        news.map(oneNew => (
-                            <NewsDetails oneNew={oneNew}/>
-                        ))
-                }
-            </main>
-        </>
-    )
+  return (
+    <>
+      <main>
+        {loading
+          ? "Cargando..."
+          : <NewsList news={news} />}
+      </main>
+    </>
+  );
 }

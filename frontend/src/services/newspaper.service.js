@@ -1,30 +1,32 @@
-async function getAllNewspapers() {
-    try {
+async function loadNews() {
+  try {
+    const url = "http://localhost:3000/api";
 
-        const res = await fetch(`http://localhost:3000/api`)
-        return await res.json()
-    } catch {
-        return {
-            status: "error",
-            message: "Los periódicos no devuelven resultados."
-        }
-    }
+    const res = await fetch(url);
+    return await res.json();
+  } catch {
+    return {
+      status: "error",
+      message: "No se pudieron cargar las noticias.",
+    };
+  }
 }
 
-async function getNewspaperByName(name) {
-    try {
+async function loadSingleNews(newspaperName) {
+  try {
+    const url = `http://localhost:3000/api/${newspaperName}`
 
-        const res = await fetch(`http://localhost:3000/api/${name}`)
-        return await res.json()
-    } catch {
-        return {
-            status: "error",
-            message: "Este periódico no devuelve resultados."
-        }
-    }
+    const res = await fetch(url);
+    return await res.json();
+  } catch {
+    return {
+      status: "error",
+      message: "No se pudieron cargar las noticias.",
+    };
+  }
 }
 
 export {
-    getAllNewspapers,
-    getNewspaperByName
+    loadNews,
+    loadSingleNews
 }

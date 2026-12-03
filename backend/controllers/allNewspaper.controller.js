@@ -5,30 +5,59 @@ const { feedElPais } = require("../services/elPais.service.js");
 const { feedLaVanguardia } = require("../services/laVanguardia.service.js");
 const { feedVeinteMinutos } = require("../services/veinteMinutos.service.js");
 
-const feeds = [
-  feedABC,
-  feedElDiario,
-  feedElMundo,
-  feedElPais,
-  feedLaVanguardia,
-  feedVeinteMinutos
-]
+const feeds = {
+  abc: feedABC,
+  "el-diario": feedElDiario,
+  "el-mundo": feedElMundo,
+  "el-pais": feedElPais,
+  "la-vanguardia": feedLaVanguardia,
+  "veinte-minutos": feedVeinteMinutos,
+};
 
-async function allNewspapersNews(req, res) {
-  const params = req.baseUrl.split("/") //"baseUrl" sirve para ver la ruta
-  const newspaperName = params[params.length - 1]
+async function getAllNewspapers(req, res) {
   try {
-    const results = await Promise.allSettled( //Espera a que terminen todas y devuelve igualmente el resultado aunque alguna haya fallado
-      feeds.map(feed => feed())
-    )
+    const results = await Promise.allSettled(
+      Object.values(feeds).map((feed) => feed()),
+    );
+
     const news = results
-      .filter(result => result.status === "fulfilled") //Descarta las que han fallado
-      .flatMap(result => result.value) //Unifica todas las noticias en un mismo array
-      .sort((a, b) => new Date(b.date) - new Date(a.date)) //Ordenar cronológicamente
-    res.json(news) //Para poder ser usado en el frontend
+      .filter((result) => result.status === "fulfilled")
+      .flatMap((result) => result.value) // Unifica todas las noticias en un mismo array
+      .filter((item) => new Date(item.date) <= new Date()) // Para que no salgan las noticas con fechass superiores a hoy
+      .sort((a, b) => new Date(b.date) - new Date(a.date)); // Ordenar cronológicamente
+
+    return res.json(news); // Para poder ser usado en el frontend
   } catch (error) {
-    res.status(500).json({ error: "No se pudieron cargar las noticias" });
+    return res
+      .status(500)
+      .json({ error: "No se pudieron cargar las noticias" });
   }
 }
 
-module.exports = { allNewspapersNews };
+async function getSingleNewspaper(req, res) {
+  const newspaperName = req.params.newspaperName;
+
+  try {
+    const feed = feeds[newspaperName];
+
+    if (!feed) {
+      return res.status(404).json({ error: "Periódico no encontrado" });
+    }
+
+    const news = await feed();
+    news
+    .filter((item) => new Date(item.date) <= new Date())
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    return res.json(news);
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ error: "No se pudieron cargar las noticias" });
+  }
+}
+
+module.exports = {
+  getAllNewspapers,
+  getSingleNewspaper,
+};

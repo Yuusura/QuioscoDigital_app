@@ -1,28 +1,20 @@
-const express = require('express');
-const app = express()
-const port = 3000
+const express = require("express");
+const app = express();
+const port = 3000;
 require("dotenv").config();
+const cors = require("cors");
 
 const supabaseRouter = require("./routes/bbddSupabase.route.js");
 const { connectMongo } = require("./config/bbddMongoAtlas.config.js");
 const mongoRouter = require("./routes/bbddMongoAtlas.route.js");
+const path = require("node:path");
 
-// const elPaisRouter = require("./routes/elPais.route.js");
-// const elMundoRouter = require("./routes/elMundo.route.js");
-// const elDiarioRouter = require("./routes/elDiario.route.js");
-// const abcRouter = require("./routes/abc.route.js");
-// const laVanguardiaRouter = require("./routes/laVanguardia.route.js");
-// const veinteMinutosRouter = require("./routes/veinteMinutos.route.js");
-const allNewspaperRouter = require("./routes/allNewspaper.route.js");
+const NewspapersRouter = require("./routes/allNewspaper.route.js");
 
 app.use(express.json());
-app.use("/api/", allNewspaperRouter);
-// app.use("/api/el-pais", allNewspaperRouter);
-// app.use("/api/el-mundo", allNewspaperRouter);
-// app.use("/api/el-diario", allNewspaperRouter);
-// app.use("/api/abc", allNewspaperRouter);
-app.use("/api/la-vanguardia", allNewspaperRouter);
-// app.use("/api/veinte-minutos", allNewspaperRouter);
+app.use(cors({ origin: "http://localhost:5173" })); //Solucionar error CORS (comunicación API front-back)
+app.use("/assets", express.static(path.join(__dirname, "assets"))); //logo
+app.use("/api/", NewspapersRouter);
 
 
 connectMongo()
