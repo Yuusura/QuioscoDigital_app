@@ -9,6 +9,7 @@ async function feedABC() {
     return feed.items.map((item) => ({
         id: item.guid || item.link,
         source: "ABC",
+        logo: "http://localhost:3000/assets/abc-logo-png.png",
         date: item.pubDate ?? "",
         author: item.creator ?? "",
         title: item.title ?? "",
