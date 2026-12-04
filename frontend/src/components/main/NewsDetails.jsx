@@ -1,45 +1,157 @@
 import { memo } from "react";
+import DOMPurify from "dompurify";
+import "./newsDetails.scss";
 
-function NewsDetails({ oneNew, cardId, expanded, onToggle }) {
+const contentSanitizerOptions = {
+  ALLOWED_TAGS: [
+    "p",
+    "br",
+    "strong",
+    "b",
+    "em",
+    "i",
+    "u",
+    "s",
+    "blockquote",
+    "ul",
+    "ol",
+    "li",
+    "h2",
+    "h3",
+    "h4",
+    "a",
+    "div",
+    "span",
+    "hr",
+  ],
+  ALLOWED_ATTR: ["href", "title"],
+  ALLOW_DATA_ATTR: false,
+  ALLOW_ARIA_ATTR: false,
+};
+
+function NewsDetails({
+  oneNew,
+  cardId,
+  expanded,
+  onToggle,
+  isSaved,
+  isFavorite,
+  onSaveToggle,
+  onFavoriteToggle,
+}) {
+  const logoClass = (oneNew.source ?? "medio")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const date = new Date(oneNew.date);
+  const dateTime = Number.isNaN(date.getTime())
+    ? undefined
+    : date.toISOString();
+  const formattedContent =
+    expanded && oneNew.content
+      ? DOMPurify.sanitize(oneNew.content, contentSanitizerOptions)
+      : "";
+
   return (
-    <article>
-      {oneNew.logo && (
-        <img src={oneNew.logo} alt={`Logo de ${oneNew.source}`} />
-      )}
-      <h1>{oneNew.title}</h1>
-      <h2>{oneNew.description}</h2>
-      <h5>
-        {oneNew.source} ·{" "}
-        {new Date(oneNew.date).toLocaleDateString("es-ES", {
-          timeZone: "Europe/Madrid",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        })}{" "}
-        ·{" "}
-        {new Date(oneNew.date).toLocaleTimeString("es-ES", {
-          timeZone: "Europe/Madrid",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        })}
-        h · Por {oneNew.author || "Autor desconocido"}
-      </h5>
+    <article className="news-card">
+      <div className="news-card__masthead">
+        {oneNew.logo && (
+          <span
+            className={`news-card__logo-frame news-card__logo-frame--${logoClass}`}
+          >
+            <img
+              className="news-card__logo"
+              src={oneNew.logo}
+              alt={`Logo de ${oneNew.source}`}
+            />
+          </span>
+        )}
+        <button
+          className="news-card__action"
+          type="button"
+          aria-pressed={isFavorite}
+          disabled={!oneNew.source}
+          onClick={() => onFavoriteToggle(oneNew.source)}
+        >
+          <span aria-hidden="true">{isFavorite ? "★" : "☆"}</span>
+          {isFavorite ? "Periódico favorito" : "Añadir periódico a favoritos"}
+        </button>
+      </div>
 
-      <button type="button" onClick={() => onToggle(cardId)}>
-        {expanded ? "- Leer menos" : "+ Leer más"}
+      <h2 className="news-card__title">{oneNew.title}</h2>
+
+      {oneNew.description && (
+        <p className="news-card__summary">{oneNew.description}</p>
+      )}
+
+      <p className="news-card__byline">
+        <span className="news-card__section">{oneNew.source}</span>
+        <span aria-hidden="true">·</span>
+        <time dateTime={dateTime}>
+          {date.toLocaleDateString("es-ES", {
+            timeZone: "Europe/Madrid",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+          <span aria-hidden="true"> · </span>
+          {date.toLocaleTimeString("es-ES", {
+            timeZone: "Europe/Madrid",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          })}
+          h
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>Por {oneNew.author || oneNew.source || "Redacción"}</span>
+      </p>
+
+      <div className="news-card__actions" aria-label="Acciones de la noticia">
+        <button
+          className="news-card__action"
+          type="button"
+          aria-pressed={isSaved}
+          onClick={() => onSaveToggle(cardId, oneNew)}
+        >
+          <span aria-hidden="true">{isSaved ? "✓" : "＋"}</span>
+          {isSaved ? "Guardada para más tarde" : "Guardar para más tarde"}
+        </button>
+      </div>
+
+      <button
+        className="news-card__toggle"
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => onToggle(cardId)}
+      >
+        {expanded ? "Cerrar noticia" : "Leer noticia completa"}
+        <span aria-hidden="true">{expanded ? "−" : "+"}</span>
       </button>
 
       {expanded && (
-        <div>
-          <p>{oneNew.content}</p>
-          <h4>
-            Ir a la noticia original:{" "}
-            <a href={oneNew.url} target="_blank" rel="noreferrer">
-              {oneNew.url}
+        <section className="news-card__body" aria-label="Noticia completa">
+          {formattedContent && (
+            <div
+              className="news-card__content"
+              dangerouslySetInnerHTML={{ __html: formattedContent }}
+            />
+          )}
+          {oneNew.url && (
+            <a
+              className="news-card__source-link"
+              href={oneNew.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Leer en {oneNew.source || "el periódico original"}
+              <span aria-hidden="true"> ↗</span>
             </a>
-          </h4>
-        </div>
+          )}
+        </section>
       )}
     </article>
   );

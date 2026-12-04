@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import NewsDetails from "./NewsDetails";
+import { useReadingList } from "../../context/ReadingListContext.jsx";
 
 function getCardId(oneNew) {
   const identity = oneNew.id ?? oneNew.url ?? `${oneNew.title ?? ""}:${oneNew.date ?? ""}`;
@@ -7,6 +8,12 @@ function getCardId(oneNew) {
 }
 
 export default function NewsList({ news }) {
+  const {
+    savedNewsIds,
+    favoriteNewspaperNames,
+    toggleSavedNews,
+    toggleFavoriteNewspaper,
+  } = useReadingList();
   const [expandedNewsId, setExpandedNewsId] = useState(null);
   const expandedNewsIdRef = useRef(null);
   const newsRefs = useRef({});
@@ -47,7 +54,7 @@ export default function NewsList({ news }) {
     const element = newsRefs.current[pending.id];
     if (element) {
       const newTop = element.getBoundingClientRect().top;
-      window.scrollBy(0, newTop - pending.top);
+      window.scrollBy({ top: newTop - pending.top, behavior: "instant" });
     }
 
     pendingScrollCompensation.current = null;
@@ -69,6 +76,10 @@ export default function NewsList({ news }) {
           cardId={cardId}
           expanded={expandedNewsId === cardId}
           onToggle={toggleNews}
+          isSaved={savedNewsIds.has(cardId)}
+          isFavorite={favoriteNewspaperNames.has(oneNew.source)}
+          onSaveToggle={toggleSavedNews}
+          onFavoriteToggle={toggleFavoriteNewspaper}
         />
       </div>
     );
