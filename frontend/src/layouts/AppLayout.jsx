@@ -1,19 +1,20 @@
 import { Outlet } from "react-router";
 import Footer from "../components/UI/footer/Footer";
 import Header from "../components/UI/header/Header"
+import { ReadingListProvider } from "../context/ReadingListContext.jsx";
 
 function AppLayout() {
-
-    return (
-        < >
-            <Header />
-            <main >
-                <Outlet />
-                {/* Renderiza a los children de AppLayout que están en router.js */}
-            </main>
-            <Footer />
-        </>
-    );
+  return (
+    <ReadingListProvider>
+      <div className="app-layout">
+        <Header />
+        <div className="app-content">
+          <Outlet />
+        </div>
+        <Footer />
+      </div>
+    </ReadingListProvider>
+  );
 }
 
 export default AppLayout;
