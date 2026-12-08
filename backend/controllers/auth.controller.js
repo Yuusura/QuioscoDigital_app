@@ -2,6 +2,7 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const crypto = require("node:crypto");
 const supabase = require("../config/supabaseAdmin.config.js");
+const { saveGoogleUser } = require("../services/googleUser.service.js");
 const {
   isEmailConfigured,
   sendPasswordResetEmail,
@@ -280,12 +281,18 @@ async function login(req, res) {
 }
 
 // Crea la sesión de la cuenta que vuelve de Google OAuth.
-function loginWithGoogle(req, res) {
+async function loginWithGoogle(req, res) {
   const user = req.user;
   const frontendUrl = process.env.FRONTEND_URL;
 
   if (!user) {
     return res.redirect(`${frontendUrl}/login?error=google`);
+  }
+
+  try {
+    await saveGoogleUser(user);
+  } catch (error) {
+    console.error("No se pudo guardar el usuario de Google:", error.message);
   }
 
   const token = jwt.sign(
