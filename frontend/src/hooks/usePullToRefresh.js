@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 const refreshDistance = 80;
 
+// Detecta el gesto de arrastrar hacia abajo y ejecuta la recarga.
 export default function usePullToRefresh(onRefresh) {
   const touchStart = useRef(null);
   const refreshRef = useRef(onRefresh);
@@ -11,6 +12,7 @@ export default function usePullToRefresh(onRefresh) {
   }, [onRefresh]);
 
   useEffect(() => {
+    // Guarda la posición inicial del gesto táctil.
     const handleTouchStart = (event) => {
       touchStart.current = window.scrollY <= 0 && event.touches.length === 1
         ? {
@@ -20,6 +22,7 @@ export default function usePullToRefresh(onRefresh) {
         : null;
     };
 
+    // Detecta si el gesto táctil cumple las condiciones de recarga.
     const handleTouchMove = (event) => {
       if (touchStart.current === null || event.touches.length !== 1) return;
 
@@ -30,6 +33,7 @@ export default function usePullToRefresh(onRefresh) {
       }
     };
 
+    // Ejecuta la recarga si el gesto terminó tras superar el umbral.
     const handleTouchEnd = (event) => {
       if (touchStart.current === null) return;
 
@@ -48,6 +52,7 @@ export default function usePullToRefresh(onRefresh) {
       }
     };
 
+    // Restablece el gesto cuando el navegador cancela el toque.
     const handleTouchCancel = () => {
       touchStart.current = null;
     };

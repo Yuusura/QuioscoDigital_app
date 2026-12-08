@@ -1,12 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import NewsDetails from "./NewsDetails";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
 
-function getCardId(oneNew) {
-  const identity = oneNew.id ?? oneNew.url ?? `${oneNew.title ?? ""}:${oneNew.date ?? ""}`;
-  return `${oneNew.source ?? ""}:${identity}`;
-}
-
+// Presenta las noticias y conecta sus acciones con el estado del usuario.
 export default function NewsList({ news }) {
   const {
     savedNewsIds,
@@ -22,21 +18,11 @@ export default function NewsList({ news }) {
   const newsRefs = useRef({});
   const pendingScrollCompensation = useRef(null);
 
-  const uniqueNews = useMemo(() => {
-    if (!Array.isArray(news)) return [];
-
-    const seen = new Set();
-    return news.filter((oneNew) => {
-      const identity = getCardId(oneNew);
-      if (seen.has(identity)) return false;
-      seen.add(identity);
-      return true;
-    });
-  }, [news]);
+  const visibleNews = Array.isArray(news) ? news : [];
 
   useEffect(() => {
-    loadReadNewsStatus(uniqueNews.slice(0, 500).map(getCardId));
-  }, [uniqueNews, loadReadNewsStatus]);
+    loadReadNewsStatus(visibleNews.slice(0, 500).map((oneNew) => oneNew.cardId));
+  }, [visibleNews, loadReadNewsStatus]);
 
   const toggleNews = useCallback((id, oneNew) => {
     if (expandedNewsIdRef.current === id) {
@@ -69,8 +55,8 @@ export default function NewsList({ news }) {
     pendingScrollCompensation.current = null;
   }, [expandedNewsId]);
 
-  return uniqueNews.map((oneNew) => {
-    const cardId = getCardId(oneNew);
+  return visibleNews.map((oneNew) => {
+    const cardId = oneNew.cardId;
 
     return (
       <div

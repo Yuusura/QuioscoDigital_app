@@ -3,6 +3,7 @@ import { getTheme, saveTheme } from "../services/userData.service.js";
 
 const ThemeContext = createContext(null);
 
+// Carga y sincroniza con el backend la preferencia visual de la cuenta.
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
@@ -28,7 +29,6 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#191917" : "#f5f1e7");
@@ -56,6 +56,7 @@ export function ThemeProvider({ children }) {
   );
 }
 
+// Devuelve el tema compartido o informa si falta su proveedor.
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) throw new Error("useTheme debe usarse dentro de ThemeProvider");

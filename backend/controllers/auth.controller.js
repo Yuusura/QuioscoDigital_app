@@ -10,6 +10,7 @@ const {
 const passwordResetMessage =
   "Si el correo está asociado a una cuenta, recibirás un enlace para restablecer la contraseña.";
 
+// Valida los datos, crea la cuenta y almacena el hash de contraseña.
 async function register(req, res) {
   const { email, username, password, confirmPassword } = req.body ?? {};
 
@@ -69,6 +70,7 @@ async function register(req, res) {
   }
 }
 
+// Crea y envía un enlace de recuperación con token temporal.
 async function requestPasswordReset(req, res) {
   const email = req.body?.email;
   const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
@@ -138,6 +140,7 @@ async function requestPasswordReset(req, res) {
   }
 }
 
+// Valida el token de recuperación y actualiza la contraseña.
 async function resetPassword(req, res) {
   const { token, password, confirmPassword } = req.body ?? {};
 
@@ -204,6 +207,7 @@ async function resetPassword(req, res) {
   }
 }
 
+// Verifica las credenciales y crea la cookie de sesión.
 async function login(req, res) {
   const { identifier, password, rememberSession } = req.body ?? {};
 
@@ -275,6 +279,7 @@ async function login(req, res) {
   }
 }
 
+// Crea la sesión de la cuenta que vuelve de Google OAuth.
 function loginWithGoogle(req, res) {
   const user = req.user;
   const frontendUrl = process.env.FRONTEND_URL;
@@ -305,6 +310,7 @@ function loginWithGoogle(req, res) {
   return res.redirect(`${frontendUrl}/`);
 }
 
+// Invalida la cookie de sesión del usuario.
 function logout(req, res) {
   res.clearCookie("token", {
     httpOnly: true,

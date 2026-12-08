@@ -1,9 +1,11 @@
 const { getDb } = require("../config/bbddMongoAtlas.config.js");
 
+// Obtiene la colección Mongo usada por el modelo.
 function getCollection() {
   return getDb().collection("user_read_news");
 }
 
+// Registra una noticia leída sin duplicar su entrada.
 async function markNewsRead(userId, article) {
   return getCollection().updateOne(
     { userId, cardId: article.cardId },
@@ -18,6 +20,7 @@ async function markNewsRead(userId, article) {
   );
 }
 
+// Busca qué identificadores de la lista ya fueron leídos.
 async function getReadNewsStatus(userId, cardIds) {
   const entries = await getCollection()
     .find(
@@ -29,6 +32,7 @@ async function getReadNewsStatus(userId, cardIds) {
   return entries.map((entry) => entry.cardId);
 }
 
+// Obtiene una página del historial y el total de coincidencias.
 async function getReadNewsPage(userId, { page, limit, newspaper, search }) {
   const filter = { userId };
 

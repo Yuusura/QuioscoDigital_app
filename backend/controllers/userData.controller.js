@@ -13,6 +13,7 @@ const availableNewspapers = [
   "20 MINUTOS",
 ];
 
+// Obtiene el identificador de usuario autenticado o devuelve un error de sesión.
 function getUserId(req, res) {
   const userId = req.user?.id;
 
@@ -24,11 +25,13 @@ function getUserId(req, res) {
   return String(userId);
 }
 
+// Registra el error de persistencia y responde con un error HTTP.
 function handleUserDataError(res, error) {
   console.error("Error al consultar o guardar datos del usuario:", error.message);
   return res.status(500).json({ error: "No se pudieron cargar o guardar los datos" });
 }
 
+// Carga desde las bases de datos el estado persistido de la cuenta.
 async function getUserState(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -56,7 +59,7 @@ async function getUserState(req, res) {
       favoriteNewspapers: favorites.data.map((item) => item.newspaper_name),
       savedNews: savedNews.map((item) => ({
         cardId: item.cardId,
-        news: item.news,
+        news: { ...item.news, cardId: item.cardId },
         savedAt: item.savedAt,
       })),
     });
@@ -65,6 +68,7 @@ async function getUserState(req, res) {
   }
 }
 
+// Consulta el tema guardado para la cuenta.
 async function getTheme(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -83,6 +87,7 @@ async function getTheme(req, res) {
   }
 }
 
+// Valida y persiste el tema seleccionado.
 async function setTheme(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -104,6 +109,7 @@ async function setTheme(req, res) {
   }
 }
 
+// Valida y alterna la pertenencia del medio a favoritos.
 async function toggleFavoriteNewspaper(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -154,6 +160,7 @@ async function toggleFavoriteNewspaper(req, res) {
   }
 }
 
+// Valida y persiste una noticia en la lista de lectura.
 async function saveNews(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -177,6 +184,7 @@ async function saveNews(req, res) {
   }
 }
 
+// Elimina de la lista del usuario la noticia indicada.
 async function removeSavedNews(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;

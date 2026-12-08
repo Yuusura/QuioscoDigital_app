@@ -10,6 +10,7 @@ const parser = new Parser({
 const url =
   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ultimas-noticias/portada";
 
+// Obtiene el feed RSS del medio y adapta cada elemento al formato común.
 async function feedElPais() {
   const feed = await parser.parseURL(url);
 

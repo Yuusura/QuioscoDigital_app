@@ -1,28 +1,41 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { loadNews } from "../../services/newspaper.service.js";
 import NewsList from "../../components/main/NewsList";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
 import usePullToRefresh from "../../hooks/usePullToRefresh.js";
-import "./home.page.scss";
+import HomeFeed from "../../components/homeFeed/HomeFeed.jsx";
 
 const tabs = ["Todos", "Tus periódicos"];
 const allFavoritesOption = "Todos";
 
+// Carga la portada y presenta la vista general o las noticias favoritas.
 export default function Home() {
   const [news, setNews] = useState([]);
+  const [favoriteNews, setFavoriteNews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [favoriteNewsLoading, setFavoriteNewsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([0]));
   const [selectedFavorite, setSelectedFavorite] = useState(allFavoritesOption);
   const carouselRef = useRef(null);
   const { favoriteNewspapers, isLoading: isUserDataLoading } = useReadingList();
+  const currentFavorite = favoriteNewspapers.includes(selectedFavorite)
+    ? selectedFavorite
+    : allFavoritesOption;
 
   const fetchNews = useCallback(() => loadNews(), []);
 
   const refreshNews = useCallback(async () => {
-    const data = await fetchNews();
-    if (Array.isArray(data)) setNews(data);
-  }, [fetchNews]);
+    const data = activeTab === 1
+      ? await loadNews({
+        favoriteOnly: true,
+        newspaper: currentFavorite === allFavoritesOption ? "" : currentFavorite,
+      })
+      : await fetchNews();
+    if (!Array.isArray(data)) return;
+    if (activeTab === 1) setFavoriteNews(data);
+    else setNews(data);
+  }, [activeTab, currentFavorite, fetchNews]);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,19 +55,24 @@ export default function Home() {
 
   usePullToRefresh(refreshNews);
 
-  const currentFavorite = selectedFavorite === allFavoritesOption ||
-      !favoriteNewspapers.includes(selectedFavorite)
-    ? allFavoritesOption
-    : selectedFavorite;
+  useEffect(() => {
+    if (activeTab !== 1 || isUserDataLoading) return undefined;
+    let cancelled = false;
+    setFavoriteNewsLoading(true);
+    loadNews({
+      favoriteOnly: true,
+      newspaper: currentFavorite === allFavoritesOption ? "" : currentFavorite,
+    })
+      .then((data) => {
+        if (!cancelled) setFavoriteNews(Array.isArray(data) ? data : []);
+      })
+      .finally(() => {
+        if (!cancelled) setFavoriteNewsLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [activeTab, currentFavorite, isUserDataLoading]);
 
-  const selectedFavoriteNews = useMemo(
-    () => news.filter((item) =>
-      favoriteNewspapers.includes(item.source) &&
-      (currentFavorite === allFavoritesOption || item.source === currentFavorite),
-    ),
-    [news, favoriteNewspapers, currentFavorite],
-  );
-
+  // Selecciona una pestaña y desplaza la portada hasta ella.
   const selectTab = (index) => {
     setActiveTab(index);
     setVisitedTabs((visited) => new Set(visited).add(index));
@@ -67,6 +85,7 @@ export default function Home() {
     }
   };
 
+  // Actualiza la pestaña seleccionada según el desplazamiento.
   const updateActiveTabFromScroll = () => {
     const carousel = carouselRef.current;
     if (!carousel || !carousel.clientWidth) return;
@@ -79,7 +98,8 @@ export default function Home() {
   };
 
   return (
-    <main className="home-page" aria-label="Portada">
+    <HomeFeed>
+      <main className="home-page" aria-label="Portada">
       <div className="home-page__tabs" role="tablist" aria-label="Vistas de portada">
         {tabs.map((tab, index) => {
           const count = index === 0 ? news.length : favoriteNewspapers.length;
@@ -128,7 +148,7 @@ export default function Home() {
         >
           {!visitedTabs.has(1) ? null : loading ? (
             <div className="loading-state" role="status">Cargando noticias…</div>
-          ) : isUserDataLoading ? (
+          ) : isUserDataLoading || favoriteNewsLoading ? (
             <div className="loading-state" role="status">Cargando tus preferencias…</div>
           ) : favoriteNewspapers.length > 0 ? (
             <>
@@ -153,7 +173,7 @@ export default function Home() {
                   </button>
                 ))}
               </div>
-              <NewsList news={selectedFavoriteNews} />
+              <NewsList news={favoriteNews} />
             </>
           ) : (
             <div className="home-page__empty">
@@ -166,6 +186,7 @@ export default function Home() {
           )}
         </section>
       </div>
-    </main>
+      </main>
+    </HomeFeed>
   );
 }

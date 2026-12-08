@@ -1,13 +1,15 @@
 import NewsList from "../../components/main/NewsList";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
 import { Link } from "react-router";
-import "./saved.page.scss";
+import SavedNews from "../../components/savedNews/SavedNews.jsx";
 
+// Presenta las noticias guardadas para leer más tarde.
 export default function Saved() {
   const { savedNews, isLoading } = useReadingList();
 
   return (
-    <main className="saved-page">
+    <SavedNews>
+      <main className="saved-page">
       <header className="saved-page__header">
         <p>Tu espacio personal</p>
         <h1>Leer más tarde</h1>
@@ -25,6 +27,7 @@ export default function Saved() {
           </div>
         )}
       </section>
-    </main>
+      </main>
+    </SavedNews>
   );
 }

@@ -8,6 +8,7 @@ const parser = new Parser({
 
 const url = "https://www.lavanguardia.com/rss/home.xml";
 
+// Obtiene el feed RSS del medio y adapta cada elemento al formato común.
 async function feedLaVanguardia() {
   const feed = await parser.parseURL(url); // Traducción de XML a JSON
   return feed.items.map((item) =>

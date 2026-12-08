@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import AppLayout from "../layouts/AppLayout.jsx";
 
+// Gestiona la operación de laz\1 \2age.
 const lazyPage = (importPage) => async () => {
   const { default: Component } = await importPage();
   return { Component };

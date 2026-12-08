@@ -8,6 +8,7 @@ const parser = new Parser({
 
 const url = "https://www.eldiario.es/rss/";
 
+// Obtiene el feed RSS del medio y adapta cada elemento al formato común.
 async function feedElDiario() {
   const feed = await parser.parseURL(url);
 

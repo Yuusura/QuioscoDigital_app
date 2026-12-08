@@ -4,6 +4,7 @@ import ThemeToggle from "../theme/ThemeToggle.jsx";
 import ProfileMenu from "../profileMenu/ProfileMenu.jsx";
 import "./header.scss";
 
+// Presenta la cabecera, el menú y los controles principales.
 export default function Header() {
   return (
     <header className="site-header">

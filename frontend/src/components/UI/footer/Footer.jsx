@@ -1,5 +1,6 @@
 import "./footer.scss";
 
+// Presenta el pie común de la aplicación.
 export default function Footer() {
   return (
     <footer className="site-footer">

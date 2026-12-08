@@ -27,6 +27,7 @@ app.use(cors({ origin: frontendUrl, credentials: true }));
 app.use("/assets", express.static(path.join(__dirname, "assets"))); //logo
 let mongoConnection;
 
+// Establece una conexión compartida con Mongo antes de atender peticiones.
 function ensureMongoConnected() {
   if (!mongoConnection) {
     mongoConnection = connectMongo().catch((error) => {

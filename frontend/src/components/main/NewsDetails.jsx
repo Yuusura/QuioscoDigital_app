@@ -29,6 +29,7 @@ const contentSanitizerOptions = {
   ALLOW_ARIA_ATTR: false,
 };
 
+// Presenta una noticia y sus acciones de lectura y guardado.
 function NewsDetails({
   oneNew,
   cardId,

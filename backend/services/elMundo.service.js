@@ -8,6 +8,7 @@ const parser = new Parser({
 
 const url = "https://www.elmundo.es/rss/googlenews/portada.xml";
 
+// Obtiene el feed RSS del medio y adapta cada elemento al formato común.
 async function feedElMundo() {
     const feed = await parser.parseURL(url);
 

@@ -17,6 +17,7 @@ import {
 
 const ReadingListContext = createContext(null);
 
+// Carga del backend y comparte favoritos, guardados e historial.
 export function ReadingListProvider({ children }) {
   const [savedNews, setSavedNews] = useState([]);
   const [favoriteNewspapers, setFavoriteNewspapers] = useState([]);
@@ -153,7 +154,7 @@ export function ReadingListProvider({ children }) {
 }
 
 // Context providers expose their hook from the same module in this project.
-// eslint-disable-next-line react-refresh/only-export-components
+// Devuelve el estado de lectura compartido o informa si falta su proveedor.
 export function useReadingList() {
   const context = useContext(ReadingListContext);
   if (!context) {

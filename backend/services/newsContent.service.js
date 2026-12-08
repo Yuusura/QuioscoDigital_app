@@ -1,3 +1,4 @@
+// Extrae y normaliza el cuerpo de una noticia RSS.
 function getNewsContent(item) {
   // Limpia y da formato al "cuerpo" de las noticias
   const source =
@@ -24,6 +25,7 @@ function getNewsContent(item) {
     .join("");
 }
 
+// Elimina del cuerpo del artículo el enlace final de continuación.
 function removeSeguirLeyendoLink(content) {
   // Eliminar el enlace "Seguir leyendo..." que traen algunos periódicos
   return content
@@ -36,9 +38,12 @@ function removeSeguirLeyendoLink(content) {
     .trim();
 }
 
+// Convierte un elemento RSS al formato común de noticia de la aplicación.
 function feedFormated(item, { source, logo }) {
+  const sourceId = item.guid || item.link || `${item.title ?? ""}:${item.pubDate ?? ""}`;
   return {
     id: item.guid || item.link,
+    cardId: `${source}:${sourceId}`,
     source,
     logo,
     date: item.pubDate ?? "",
