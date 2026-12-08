@@ -30,6 +30,8 @@ Aplicación web para consultar en una sola portada noticias publicadas por vario
   ![alt text](docs/readme-images/image-5.png)
   ![alt text](docs/readme-images/image-8.png)
 
+- Enviar sugerencias desde el perfil; se guardan en MongoDB junto con la cuenta y la fecha de envío.
+
 
 - Usar la interfaz en dispositivos móviles, incluida la actualización de noticias mediante el gesto de arrastrar hacia abajo.
 ![alt text](docs/readme-images/image-9.png)
@@ -134,6 +136,7 @@ La base configurada en `MONGODB_DB` contiene:
 
 - `user_saved_news`: documentos con `userId`, `cardId`, `news` (copia del artículo mostrado) y `savedAt`. Un índice único `{ userId, cardId }` impide duplicados por usuario.
 - `user_read_news`: documentos con `userId`, `cardId`, `source`, `title`, `url`, `date` y `readAt`. Hay un índice único `{ userId, cardId }` y otro `{ userId, readAt }` para consultar el historial en orden reciente.
+- `user_suggestions`: sugerencias con `userId`, nombre de usuario, correo, proveedor de inicio de sesión, `title`, `description` y `createdAt`.
 
 Las noticias provienen de feeds externos y no se guardan en una tabla central. La aplicación conserva en MongoDB la copia necesaria para la lista de lectura y los datos resumidos del historial.
 
@@ -158,6 +161,7 @@ Las rutas de autenticación están bajo `/auth`; los endpoints de usuario y noti
 | `POST` | `/api/me/read-news` | Registrar una noticia leída |
 | `POST` | `/api/me/read-news/status` | Consultar el estado de lectura por identificadores |
 | `GET` | `/api/me/read-news` | Consultar historial paginado, filtrable por medio y búsqueda |
+| `POST` | `/api/me/suggestions` | Guardar una sugerencia del usuario autenticado en MongoDB |
 | `GET`, `PUT` | `/api/me/profile` | Consultar/actualizar el perfil |
 | `PUT` | `/api/me/profile/password` | Cambiar contraseña |
 

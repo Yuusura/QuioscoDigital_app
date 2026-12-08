@@ -88,7 +88,8 @@
     }
 
     input,
-    select {
+    select,
+    textarea {
       width: 100%;
       min-height: 44px;
       padding: 10px 11px;
@@ -102,6 +103,12 @@
         outline: 2px solid var(--accent);
         outline-offset: 1px;
       }
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
     }
 
   }
@@ -135,6 +142,13 @@
     margin: 0;
     color: var(--text-secondary);
     line-height: 1.55;
+  }
+
+  &__suggestion-description {
+    margin: -4px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
   }
 
   &__notice,
@@ -332,6 +346,10 @@
     &__view:has(> .profile-panel__form) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
+    }
+
+    &__view:has(> .profile-panel__suggestion-form) {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     &__form {

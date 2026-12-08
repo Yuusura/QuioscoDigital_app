@@ -99,3 +99,11 @@ export function updateProfile(profile) {
 export function changePassword(passwords) {
   return sendProfileMutation("/api/me/profile/password", passwords);
 }
+
+// Envía una sugerencia a la API para guardarla en MongoDB.
+export function submitSuggestion({ title, description }) {
+  return apiRequest("/api/me/suggestions", {
+    method: "POST",
+    body: JSON.stringify({ title, description }),
+  });
+}

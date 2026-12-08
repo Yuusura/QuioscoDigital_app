@@ -16,6 +16,8 @@ async function connectMongo() {
     { unique: true },
   );
   await db.collection("user_read_news").createIndex({ userId: 1, readAt: -1 });
+  await db.collection("user_suggestions").createIndex({ createdAt: -1 });
+  await db.collection("user_suggestions").createIndex({ userId: 1, createdAt: -1 });
   console.log("BBDD MongoAtlas habilitada");
 }
 

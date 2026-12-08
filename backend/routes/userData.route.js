@@ -9,6 +9,7 @@ const {
   toggleFavoriteNewspaper,
   saveNews,
   removeSavedNews,
+  submitSuggestion,
 } = require("../controllers/userData.controller.js");
 const {
   markRead,
@@ -29,6 +30,7 @@ router.put("/theme", setTheme);
 router.post("/favorites/toggle", toggleFavoriteNewspaper);
 router.post("/saved-news", saveNews);
 router.delete("/saved-news", removeSavedNews);
+router.post("/suggestions", submitSuggestion);
 router.post("/read-news", markRead);
 router.post("/read-news/status", getReadStatus);
 router.get("/read-news", listReadNews);

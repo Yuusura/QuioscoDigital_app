@@ -4,6 +4,7 @@ const {
   saveNewsForUser,
   removeNewsForUser,
 } = require("../models/userSavedNews.model.js");
+const { createUserSuggestion } = require("../models/userSuggestion.model.js");
 const availableNewspapers = [
   "ABC",
   "EL DIARIO",
@@ -202,6 +203,38 @@ async function removeSavedNews(req, res) {
   }
 }
 
+// Valida y guarda una sugerencia enviada por el usuario autenticado.
+async function submitSuggestion(req, res) {
+  const userId = getUserId(req, res);
+  if (!userId) return;
+
+  const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
+  const description = typeof req.body?.description === "string" ? req.body.description.trim() : "";
+
+  if (!title || title.length > 120) {
+    return res.status(400).json({ error: "El título debe tener entre 1 y 120 caracteres" });
+  }
+  if (!description || description.length > 3000) {
+    return res.status(400).json({ error: "La descripción debe tener entre 1 y 3000 caracteres" });
+  }
+
+  try {
+    await createUserSuggestion({
+      userId,
+      username: String(req.user.username ?? req.user.name ?? ""),
+      email: String(req.user.email ?? ""),
+      provider: req.user.provider === "google" ? "google" : "local",
+      title,
+      description,
+      createdAt: new Date(),
+    });
+    return res.status(201).json({ message: "Hemos recibido tu sugerencia" });
+  } catch (error) {
+    console.error("Error al guardar la sugerencia del usuario:", error.message);
+    return res.status(500).json({ error: "No se pudo enviar la sugerencia" });
+  }
+}
+
 module.exports = {
   getUserState,
   getTheme,
@@ -209,4 +242,5 @@ module.exports = {
   toggleFavoriteNewspaper,
   saveNews,
   removeSavedNews,
+  submitSuggestion,
 };

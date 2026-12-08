@@ -3,6 +3,7 @@ import {
   changePassword,
   getProfile,
   getReadNews,
+  submitSuggestion,
   updateProfile,
 } from "../../services/userData.service.js";
 import "./profilePanel.scss";
@@ -26,6 +27,7 @@ export default function ProfilePanel() {
   const [isProfilePasswordEditable, setIsProfilePasswordEditable] = useState(false);
   const [profileForm, setProfileForm] = useState({ username: "", email: "", currentPassword: "" });
   const [passwords, setPasswords] = useState(emptyPasswords);
+  const [suggestion, setSuggestion] = useState({ title: "", description: "" });
   const [readNews, setReadNews] = useState({ entries: [], page: 1, total: 0, totalPages: 0, newspapers: [] });
   const [page, setPage] = useState(1);
   const [newspaper, setNewspaper] = useState("");
@@ -33,6 +35,7 @@ export default function ProfilePanel() {
   const [search, setSearch] = useState("");
   const [isReadLoading, setIsReadLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isSubmittingSuggestion, setIsSubmittingSuggestion] = useState(false);
   const [notice, setNotice] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [profileFormError, setProfileFormError] = useState("");
@@ -115,6 +118,23 @@ export default function ProfilePanel() {
     }
   }
 
+  // Envía una sugerencia y limpia el formulario cuando se guarda correctamente.
+  async function sendSuggestion(event) {
+    event.preventDefault();
+    setIsSubmittingSuggestion(true);
+    setNotice("");
+    setErrorMessage("");
+    try {
+      const result = await submitSuggestion(suggestion);
+      setSuggestion({ title: "", description: "" });
+      showResult(result.message || "Hemos recibido tu sugerencia.");
+    } catch (error) {
+      setErrorMessage(error.message || "No se pudo enviar la sugerencia");
+    } finally {
+      setIsSubmittingSuggestion(false);
+    }
+  }
+
   // Envía los filtros de búsqueda del historial.
   function submitSearch(event) {
     event.preventDefault();
@@ -157,12 +177,13 @@ export default function ProfilePanel() {
       <header className="profile-panel__heading">
         <p className="profile-panel__eyebrow">Tu cuenta</p>
         <h1>Panel de control</h1>
-        <p>Administra tu perfil y consulta tu historial de noticias leídas.</p>
+        <p>Administra tu perfil, consulta tu historial y comparte tus sugerencias.</p>
       </header>
 
       <nav className="profile-panel__tabs" aria-label="Secciones del perfil">
         <button type="button" className={activeView === "profile" ? "is-active" : ""} aria-current={activeView === "profile" ? "page" : undefined} onClick={() => changeTab("profile")}>Administrar mi perfil</button>
         <button type="button" className={activeView === "read" ? "is-active" : ""} aria-current={activeView === "read" ? "page" : undefined} onClick={() => changeTab("read")}>Historial</button>
+        <button type="button" className={activeView === "suggestions" ? "is-active" : ""} aria-current={activeView === "suggestions" ? "page" : undefined} onClick={() => changeTab("suggestions")}>Sugerencias</button>
       </nav>
 
       {notice && <p className="profile-panel__notice" role="status">{notice}</p>}
@@ -220,7 +241,7 @@ export default function ProfilePanel() {
             </div>
           ) : null}
         </div>
-      ) : (
+      ) : activeView === "read" ? (
         <div className="profile-panel__view">
           <div className="profile-panel__read-heading">
             <div>
@@ -267,6 +288,39 @@ export default function ProfilePanel() {
             <span>Página {readNews.totalPages ? page : 0} de {readNews.totalPages}</span>
             <button type="button" onClick={() => changePage(Math.min(readNews.totalPages, page + 1))} disabled={page >= readNews.totalPages || isReadLoading}>Siguiente</button>
           </div>
+        </div>
+      ) : (
+        <div className="profile-panel__view">
+          <form className="profile-panel__form profile-panel__suggestion-form" onSubmit={sendSuggestion}>
+            <h2>Cuéntanos qué podemos mejorar</h2>
+            <p className="profile-panel__suggestion-description">Tus comentarios nos ayudan a mejorar El Quiosco Digital.</p>
+            <label htmlFor="suggestion-title">
+              Título
+              <input
+                id="suggestion-title"
+                value={suggestion.title}
+                onChange={(event) => setSuggestion({ ...suggestion, title: event.target.value })}
+                maxLength={120}
+                required
+              />
+            </label>
+            <label htmlFor="suggestion-description">
+              Descripción
+              <textarea
+                id="suggestion-description"
+                value={suggestion.description}
+                onChange={(event) => setSuggestion({ ...suggestion, description: event.target.value })}
+                maxLength={3000}
+                rows={6}
+                required
+              />
+            </label>
+            <div className="profile-panel__form-actions">
+              <button type="submit" disabled={isSubmittingSuggestion}>
+                {isSubmittingSuggestion ? "Enviando…" : "Enviar sugerencia"}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </section>
