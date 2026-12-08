@@ -25,18 +25,37 @@ app.use(express.json());
 
 app.use(cors({ origin: frontendUrl, credentials: true }));
 app.use("/assets", express.static(path.join(__dirname, "assets"))); //logo
+let mongoConnection;
+
+function ensureMongoConnected() {
+  if (!mongoConnection) {
+    mongoConnection = connectMongo().catch((error) => {
+      mongoConnection = null;
+      throw error;
+    });
+  }
+  return mongoConnection;
+}
+
+app.use((req, res, next) => {
+  ensureMongoConnected().then(() => next()).catch(next);
+});
+
 app.use("/api/me", userDataRouter);
 app.use("/api/", newspapersRouter);
 app.use(passport.initialize());
 app.use("/auth/", authRouter);
 
-
-connectMongo()
-  .then(() => {
-    app.listen(port, () => {
-      console.log(`APP disponible en el puerto ${port}`);
+if (require.main === module) {
+  ensureMongoConnected()
+    .then(() => {
+      app.listen(port, () => {
+        console.log(`APP disponible en el puerto ${port}`);
+      });
+    })
+    .catch((error) => {
+      console.error("No se pudo conectar con MongoDB Atlas:", error.message);
     });
-  })
-  .catch((error) => {
-    console.error("No se pudo conectar con MongoDB Atlas:", error.message);
-  });
+}
+
+module.exports = app;
