@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { loadSingleNews } from "../../services/newspaper.service";
 import NewsList from "../../components/main/NewsList";
 import usePullToRefresh from "../../hooks/usePullToRefresh.js";
+import PullToRefreshIndicator from "../../components/pullToRefresh/PullToRefreshIndicator.jsx";
 
 // Carga y presenta las noticias del periódico seleccionado.
 export default function Newspaper() {
@@ -20,11 +21,12 @@ export default function Newspaper() {
         refreshNews().finally(() => setLoading(false));
     }, [refreshNews]);
 
-    usePullToRefresh(refreshNews);
+    const pullRefreshState = usePullToRefresh(refreshNews);
 
     return (
         <>
             <main className="news-feed" aria-label={`Noticias de ${newspaper}`}>
+                <PullToRefreshIndicator {...pullRefreshState} />
                 {
                     loading
                         ? <div className="loading-state" role="status">Cargando noticias…</div>

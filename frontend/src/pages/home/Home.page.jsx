@@ -4,6 +4,7 @@ import NewsList from "../../components/main/NewsList";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
 import usePullToRefresh from "../../hooks/usePullToRefresh.js";
 import HomeFeed from "../../components/homeFeed/HomeFeed.jsx";
+import PullToRefreshIndicator from "../../components/pullToRefresh/PullToRefreshIndicator.jsx";
 
 const tabs = ["Todos", "Tus periódicos"];
 const allFavoritesOption = "Todos";
@@ -53,7 +54,7 @@ export default function Home() {
     };
   }, [fetchNews]);
 
-  usePullToRefresh(refreshNews);
+  const pullRefreshState = usePullToRefresh(refreshNews);
 
   useEffect(() => {
     if (activeTab !== 1 || isUserDataLoading) return undefined;
@@ -100,6 +101,7 @@ export default function Home() {
   return (
     <HomeFeed>
       <main className="home-page" aria-label="Portada">
+      <PullToRefreshIndicator {...pullRefreshState} />
       <div className="home-page__tabs" role="tablist" aria-label="Vistas de portada">
         {tabs.map((tab, index) => {
           const count = index === 0 ? news.length : favoriteNewspapers.length;

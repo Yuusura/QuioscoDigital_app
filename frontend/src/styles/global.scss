@@ -50,6 +50,7 @@
 
 html {
   min-width: 320px;
+  overscroll-behavior-y: contain;
   scroll-behavior: smooth;
 }
 
