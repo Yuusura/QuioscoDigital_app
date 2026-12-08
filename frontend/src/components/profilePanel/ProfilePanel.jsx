@@ -9,6 +9,7 @@ import "./profilePanel.scss";
 
 const emptyPasswords = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
+// Formatea una fecha para mostrarla en el perfil.
 function displayDate(value) {
   if (!value) return "—";
   const date = new Date(value);
@@ -17,6 +18,7 @@ function displayDate(value) {
     : date.toLocaleDateString("es-ES", { dateStyle: "medium" });
 }
 
+// Gestiona la edición del perfil y la consulta del historial.
 export default function ProfilePanel() {
   const [activeView, setActiveView] = useState("profile");
   const [profile, setProfile] = useState(null);
@@ -69,11 +71,13 @@ export default function ProfilePanel() {
     return () => { active = false; };
   }, [activeView, page, newspaper, search]);
 
+  // Muestra el resultado de una acción del perfil.
   function showResult(message) {
     setErrorMessage("");
     setNotice(message);
   }
 
+  // Envía los cambios del perfil y muestra el resultado.
   async function submitProfile(event) {
     event.preventDefault();
     setIsSaving(true);
@@ -93,6 +97,7 @@ export default function ProfilePanel() {
     }
   }
 
+  // Envía la solicitud de cambio de contraseña.
   async function submitPassword(event) {
     event.preventDefault();
     setIsSaving(true);
@@ -110,6 +115,7 @@ export default function ProfilePanel() {
     }
   }
 
+  // Envía los filtros de búsqueda del historial.
   function submitSearch(event) {
     event.preventDefault();
     const nextSearch = searchDraft.trim();
@@ -120,6 +126,7 @@ export default function ProfilePanel() {
     setSearch(nextSearch);
   }
 
+  // Actualiza el filtro de periódico del historial.
   function changeNewspaper(event) {
     setIsReadLoading(true);
     setErrorMessage("");
@@ -127,6 +134,7 @@ export default function ProfilePanel() {
     setPage(1);
   }
 
+  // Selecciona la sección visible del panel.
   function changeTab(view) {
     if (view === activeView) return;
     setActiveView(view);
@@ -137,6 +145,7 @@ export default function ProfilePanel() {
     setPasswordFormError("");
   }
 
+  // Solicita o selecciona otra página del historial.
   function changePage(nextPage) {
     setIsReadLoading(true);
     setErrorMessage("");

@@ -1,13 +1,16 @@
 import { apiRequest } from "./api.service.js";
 
+// Carga desde las bases de datos el estado persistido de la cuenta.
 export function getUserState() {
   return apiRequest("/api/me/state");
 }
 
+// Consulta el tema guardado para la cuenta.
 export function getTheme() {
   return apiRequest("/api/me/theme", { redirectOnUnauthorized: false });
 }
 
+// Guarda en el backend la preferencia de tema.
 export function saveTheme(theme) {
   return apiRequest("/api/me/theme", {
     method: "PUT",
@@ -16,6 +19,7 @@ export function saveTheme(theme) {
   });
 }
 
+// Valida y alterna la pertenencia del medio a favoritos.
 export function toggleFavoriteNewspaper(newspaperName) {
   return apiRequest("/api/me/favorites/toggle", {
     method: "POST",
@@ -23,6 +27,7 @@ export function toggleFavoriteNewspaper(newspaperName) {
   });
 }
 
+// Valida y persiste una noticia en la lista de lectura.
 export function saveNews(cardId, news) {
   return apiRequest("/api/me/saved-news", {
     method: "POST",
@@ -30,6 +35,7 @@ export function saveNews(cardId, news) {
   });
 }
 
+// Elimina de la lista del usuario la noticia indicada.
 export function removeSavedNews(cardId) {
   return apiRequest("/api/me/saved-news", {
     method: "DELETE",
@@ -37,6 +43,7 @@ export function removeSavedNews(cardId) {
   });
 }
 
+// Registra una noticia como leída en el backend.
 export function markNewsAsRead(cardId, news) {
   return apiRequest("/api/me/read-news", {
     method: "POST",
@@ -44,6 +51,7 @@ export function markNewsAsRead(cardId, news) {
   });
 }
 
+// Busca qué identificadores de la lista ya fueron leídos.
 export function getReadNewsStatus(cardIds) {
   return apiRequest("/api/me/read-news/status", {
     method: "POST",
@@ -51,6 +59,7 @@ export function getReadNewsStatus(cardIds) {
   });
 }
 
+// Solicita una página del historial de lectura con sus filtros.
 export function getReadNews({ page = 1, limit = 10, newspaper = "", search = "" } = {}) {
   const params = new URLSearchParams({ page, limit });
   if (newspaper) params.set("newspaper", newspaper);
@@ -58,10 +67,12 @@ export function getReadNews({ page = 1, limit = 10, newspaper = "", search = "" 
   return apiRequest(`/api/me/read-news?${params}`);
 }
 
+// Obtiene los datos del perfil desde la API.
 export function getProfile() {
   return apiRequest("/api/me/profile");
 }
 
+// Envía una actualización de perfil autenticada.
 function sendProfileMutation(path, body) {
   return apiRequest(path, {
     method: "PUT",
@@ -79,10 +90,12 @@ function sendProfileMutation(path, body) {
   });
 }
 
+// Actualiza los datos del perfil mediante la API.
 export function updateProfile(profile) {
   return sendProfileMutation("/api/me/profile", profile);
 }
 
+// Solicita al servidor cambiar la contraseña.
 export function changePassword(passwords) {
   return sendProfileMutation("/api/me/profile/password", passwords);
 }

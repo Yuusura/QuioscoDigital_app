@@ -8,6 +8,7 @@ const parser = new Parser({
 
 const url = "https://www.abc.es/rss/2.0/portada/";
 
+// Obtiene el feed RSS del medio y adapta cada elemento al formato común.
 async function feedABC() {
   const feed = await parser.parseURL(url);
 

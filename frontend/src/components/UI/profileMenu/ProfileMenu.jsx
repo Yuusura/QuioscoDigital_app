@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { getProfile } from "../../../services/userData.service.js";
 import "./profileMenu.scss";
 
+// Carga y presenta el acceso al perfil del usuario.
 export default function ProfileMenu() {
   const [profile, setProfile] = useState(null);
 

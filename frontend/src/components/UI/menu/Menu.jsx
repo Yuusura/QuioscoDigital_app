@@ -15,6 +15,7 @@ const links = [
   ["/veinte-minutos", "20 Minutos"],
 ];
 
+// Presenta la navegación y gestiona el cierre de sesión.
 export default function Menu() {
   const { savedNews } = useReadingList();
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ export default function Menu() {
   const logoutDialogRef = useRef(null);
   const cancelLogoutRef = useRef(null);
 
+  // Solicita el cierre de sesión y presenta errores si ocurre un fallo.
   async function handleLogout() {
     setLogoutError("");
     setIsLoggingOut(true);
@@ -45,6 +47,7 @@ export default function Menu() {
     if (!isLogoutDialogOpen) return;
 
     cancelLogoutRef.current?.focus();
+    // Controla Escape y el recorrido de foco del diálogo de sesión.
     function handleKeyDown(event) {
       if (event.key === "Escape" && !isLoggingOut) {
         setIsLogoutDialogOpen(false);

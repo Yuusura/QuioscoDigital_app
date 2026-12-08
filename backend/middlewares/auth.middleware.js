@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 
+// Verifica la cookie de sesión y protege las rutas privadas.
 function authMiddleware(req, res, next) {
   const token = req.cookies?.token;
 

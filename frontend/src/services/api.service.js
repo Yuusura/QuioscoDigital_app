@@ -1,5 +1,6 @@
 const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "") ?? "";
 
+// Realiza una petición HTTP autenticada a la API y normaliza sus errores.
 export async function apiRequest(path, options = {}) {
   const { redirectOnUnauthorized = true, ...fetchOptions } = options;
   const headers = new Headers(fetchOptions.headers);

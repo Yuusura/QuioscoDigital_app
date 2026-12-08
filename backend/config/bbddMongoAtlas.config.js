@@ -3,6 +3,7 @@ const { MongoClient } = require("mongodb");
 const client = new MongoClient(process.env.MONGODB_URI);
 let db;
 
+// Conecta con MongoDB y prepara los índices de las colecciones.
 async function connectMongo() {
   await client.connect();
   db = client.db(process.env.MONGODB_DB);
@@ -18,6 +19,7 @@ async function connectMongo() {
   console.log("BBDD MongoAtlas habilitada");
 }
 
+// Devuelve la base de datos Mongo ya conectada.
 function getDb() {
   if (!db) throw new Error("MongoDB no está conectado");
   return db;

@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Footer from "../../components/UI/footer/Footer.jsx";
 import { apiRequest } from "../../services/api.service.js";
-import "../../styles/account-pages.scss";
+import AuthPage from "../../components/authPage/AuthPage.jsx";
 
+// Gestiona el alta de una cuenta mediante la API.
 export default function Register() {
   const [form, setForm] = useState({
     email: "",
@@ -15,19 +16,16 @@ export default function Register() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
 
+  // Actualiza el formulario con el valor que introdujo el usuario.
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((currentForm) => ({ ...currentForm, [name]: value }));
   }
 
+  // Envía el formulario y actualiza los estados de carga y resultado.
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
-
-    if (form.password !== form.confirmPassword) {
-      setError("Las contraseñas no coinciden.");
-      return;
-    }
 
     setIsSubmitting(true);
 
@@ -47,7 +45,7 @@ export default function Register() {
   }
 
   return (
-    <div className="auth-page">
+    <AuthPage>
       <header className="auth-page__header">
         <Link className="auth-page__brand" to="/">
           El Quiosco Digital
@@ -147,6 +145,6 @@ export default function Register() {
       </main>
 
       <Footer />
-    </div>
+    </AuthPage>
   );
 }

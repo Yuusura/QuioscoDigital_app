@@ -13,6 +13,7 @@ const availableNewspapers = [
   "20 MINUTOS",
 ];
 
+// Obtiene el identificador de usuario autenticado o devuelve un error de sesión.
 function getUserId(req, res) {
   if (!req.user?.id) {
     res.status(401).json({ error: "AUTH_REQUIRED" });
@@ -21,11 +22,13 @@ function getUserId(req, res) {
   return String(req.user.id);
 }
 
+// Gestiona la interacción del usuario correspondiente.
 function handleError(res, error) {
   console.error("Error al consultar noticias leídas:", error.message);
   return res.status(500).json({ error: "No se pudieron cargar las noticias leídas" });
 }
 
+// Valida y normaliza los campos permitidos de la noticia.
 function normalizeArticle(cardId, article) {
   if (
     typeof cardId !== "string" ||
@@ -62,6 +65,7 @@ function normalizeArticle(cardId, article) {
   };
 }
 
+// Valida la noticia y la registra en el historial.
 async function markRead(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -77,6 +81,7 @@ async function markRead(req, res) {
   }
 }
 
+// Devuelve los identificadores de noticias que figuran como leídas.
 async function getReadStatus(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;
@@ -98,6 +103,7 @@ async function getReadStatus(req, res) {
   }
 }
 
+// Valida filtros y devuelve una página del historial de lectura.
 async function listReadNews(req, res) {
   const userId = getUserId(req, res);
   if (!userId) return;

@@ -1,5 +1,6 @@
 const nodemailer = require("nodemailer");
 
+// Comprueba si están configuradas las credenciales SMTP.
 function isEmailConfigured() {
   return Boolean(
     process.env.SMTP_HOST &&
@@ -10,6 +11,7 @@ function isEmailConfigured() {
   );
 }
 
+// Envía por correo el enlace temporal para restablecer la contraseña.
 async function sendPasswordResetEmail(email, resetUrl) {
   if (!isEmailConfigured()) {
     throw new Error("Falta configurar el servicio SMTP en el .env del backend");

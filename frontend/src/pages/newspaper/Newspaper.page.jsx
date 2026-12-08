@@ -4,6 +4,7 @@ import { loadSingleNews } from "../../services/newspaper.service";
 import NewsList from "../../components/main/NewsList";
 import usePullToRefresh from "../../hooks/usePullToRefresh.js";
 
+// Carga y presenta las noticias del periódico seleccionado.
 export default function Newspaper() {
     const { newspaper } = useParams();
     const [news, setnews] = useState([]);

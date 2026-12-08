@@ -2,14 +2,16 @@ import { useState } from "react";
 import { Link } from "react-router";
 import Footer from "../../components/UI/footer/Footer.jsx";
 import { apiRequest } from "../../services/api.service.js";
-import "../../styles/account-pages.scss";
+import AuthPage from "../../components/authPage/AuthPage.jsx";
 
+// Solicita por la API el enlace de recuperación de contraseña.
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
 
+  // Envía el formulario y actualiza los estados de carga y resultado.
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -30,7 +32,7 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="auth-page">
+    <AuthPage>
       <header className="auth-page__header">
         <Link className="auth-page__brand" to="/">
           El Quiosco Digital
@@ -86,6 +88,6 @@ export default function ForgotPassword() {
       </main>
 
       <Footer />
-    </div>
+    </AuthPage>
   );
 }

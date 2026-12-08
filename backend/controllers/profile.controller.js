@@ -3,10 +3,12 @@ const supabase = require("../config/supabaseAdmin.config.js");
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+// Comprueba si el perfil autenticado pertenece a una cuenta local.
 function isLocalUser(req) {
   return req.user?.provider === "local" || uuidPattern.test(String(req.user?.id ?? ""));
 }
 
+// Obtiene los datos públicos del perfil autenticado con Google.
 function googleProfile(req) {
   return {
     id: String(req.user.id),
@@ -17,11 +19,13 @@ function googleProfile(req) {
   };
 }
 
+// Gestiona la interacción del usuario correspondiente.
 function handleError(res, error) {
   console.error("Error al gestionar el perfil:", error.message);
   return res.status(500).json({ error: "No se pudo actualizar el perfil" });
 }
 
+// Obtiene los datos del perfil desde la API.
 async function getProfile(req, res) {
   if (!req.user?.id) return res.status(401).json({ error: "AUTH_REQUIRED" });
 
@@ -42,6 +46,7 @@ async function getProfile(req, res) {
   }
 }
 
+// Actualiza los datos del perfil mediante la API.
 async function updateProfile(req, res) {
   if (!req.user?.id) return res.status(401).json({ error: "AUTH_REQUIRED" });
   if (!isLocalUser(req)) {
@@ -92,6 +97,7 @@ async function updateProfile(req, res) {
   }
 }
 
+// Solicita al servidor cambiar la contraseña.
 async function changePassword(req, res) {
   if (!req.user?.id) return res.status(401).json({ error: "AUTH_REQUIRED" });
   if (!isLocalUser(req)) {
