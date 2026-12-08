@@ -1,9 +1,8 @@
-async function loadNews() {
-  try {
-    const url = "http://localhost:3000/api";
+import { apiRequest } from "./api.service.js";
 
-    const res = await fetch(url);
-    return await res.json();
+async function requestNews(path) {
+  try {
+    return await apiRequest(`/api${path}`);
   } catch {
     return {
       status: "error",
@@ -12,18 +11,12 @@ async function loadNews() {
   }
 }
 
-async function loadSingleNews(newspaperName) {
-  try {
-    const url = `http://localhost:3000/api/${newspaperName}`
+function loadNews() {
+  return requestNews("");
+}
 
-    const res = await fetch(url);
-    return await res.json();
-  } catch {
-    return {
-      status: "error",
-      message: "No se pudieron cargar las noticias.",
-    };
-  }
+async function loadSingleNews(newspaperName) {
+  return requestNews(`/${encodeURIComponent(newspaperName)}`);
 }
 
 export {

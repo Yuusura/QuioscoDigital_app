@@ -12,13 +12,16 @@ export const router = createBrowserRouter([
     lazy: lazyPage(() => import("../pages/login/Login.page.jsx")),
   },
   {
-    path: "/logout",
-    lazy: lazyPage(() => import("../pages/logout/Logout.page.jsx")),
-    
-  },
-  {
     path: "/register",
     lazy: lazyPage(() => import("../pages/register/Register.page.jsx")),
+  },
+  {
+    path: "/forgot-password",
+    lazy: lazyPage(() => import("../pages/login/ForgotPassword.page.jsx")),
+  },
+  {
+    path: "/reset-password",
+    lazy: lazyPage(() => import("../pages/login/ResetPassword.page.jsx")),
   },
   {
     Component: AppLayout,
@@ -30,6 +33,10 @@ export const router = createBrowserRouter([
       {
         path: "/saved",
         lazy: lazyPage(() => import("../pages/saved/Saved.page.jsx")),
+      },
+      {
+        path: "/profile",
+        lazy: lazyPage(() => import("../pages/profile/Profile.page.jsx")),
       },
       {
         path: "/:newspaper",

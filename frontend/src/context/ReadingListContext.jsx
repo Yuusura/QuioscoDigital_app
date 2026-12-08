@@ -6,39 +6,47 @@ import {
   useMemo,
   useState,
 } from "react";
+import {
+  getUserState,
+  getReadNewsStatus,
+  markNewsAsRead as markNewsAsReadRequest,
+  removeSavedNews,
+  saveNews,
+  toggleFavoriteNewspaper as toggleFavoriteNewspaperRequest,
+} from "../services/userData.service.js";
 
 const ReadingListContext = createContext(null);
-const SAVED_NEWS_KEY = "quioscoDigital:savedNews:v1";
-const FAVORITE_NEWSPAPERS_KEY = "quioscoDigital:favoriteNewspapers:v1";
-
-function readStorage(key) {
-  try {
-    const stored = JSON.parse(localStorage.getItem(key) ?? "null");
-    return Array.isArray(stored) ? stored : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // The feature remains usable for the current session if storage is unavailable.
-  }
-}
 
 export function ReadingListProvider({ children }) {
-  const [savedNews, setSavedNews] = useState(() => readStorage(SAVED_NEWS_KEY));
-  const [favoriteNewspapers, setFavoriteNewspapers] = useState(() =>
-    readStorage(FAVORITE_NEWSPAPERS_KEY),
-  );
+  const [savedNews, setSavedNews] = useState([]);
+  const [favoriteNewspapers, setFavoriteNewspapers] = useState([]);
+  const [readNewsIds, setReadNewsIds] = useState(() => new Set());
+  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => writeStorage(SAVED_NEWS_KEY, savedNews), [savedNews]);
-  useEffect(
-    () => writeStorage(FAVORITE_NEWSPAPERS_KEY, favoriteNewspapers),
-    [favoriteNewspapers],
-  );
+  useEffect(() => {
+    let active = true;
+
+    getUserState()
+      .then((state) => {
+        if (!active) return;
+        setSavedNews(Array.isArray(state.savedNews) ? state.savedNews : []);
+        setFavoriteNewspapers(
+          Array.isArray(state.favoriteNewspapers) ? state.favoriteNewspapers : [],
+        );
+      })
+      .catch((error) => {
+        if (error.status !== 401) {
+          console.error("No se pudieron cargar los datos del usuario:", error);
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const savedNewsIds = useMemo(
     () => new Set(savedNews.map((entry) => entry.cardId)),
@@ -49,22 +57,65 @@ export function ReadingListProvider({ children }) {
     [favoriteNewspapers],
   );
 
-  const toggleSavedNews = useCallback((cardId, news) => {
-    setSavedNews((current) => {
-      if (current.some((entry) => entry.cardId === cardId)) {
-        return current.filter((entry) => entry.cardId !== cardId);
-      }
+  const toggleSavedNews = useCallback(async (cardId, news) => {
+    const isSaved = savedNews.some((entry) => entry.cardId === cardId);
 
-      return [...current, { cardId, news }];
-    });
+    try {
+      if (isSaved) {
+        await removeSavedNews(cardId);
+        setSavedNews((current) => current.filter((entry) => entry.cardId !== cardId));
+      } else {
+        await saveNews(cardId, news);
+        setSavedNews((current) =>
+          current.some((entry) => entry.cardId === cardId)
+            ? current
+            : [{ cardId, news }, ...current],
+        );
+      }
+    } catch (error) {
+      if (error.status !== 401) {
+        console.error("No se pudo actualizar la lista de lectura:", error);
+      }
+    }
+  }, [savedNews]);
+
+  const toggleFavoriteNewspaper = useCallback(async (newspaperName) => {
+    try {
+      const state = await toggleFavoriteNewspaperRequest(newspaperName);
+      setFavoriteNewspapers(
+        Array.isArray(state.favoriteNewspapers) ? state.favoriteNewspapers : [],
+      );
+    } catch (error) {
+      if (error.status !== 401) {
+        console.error("No se pudieron actualizar los periódicos favoritos:", error);
+      }
+    }
   }, []);
 
-  const toggleFavoriteNewspaper = useCallback((newspaper) => {
-    setFavoriteNewspapers((current) =>
-      current.includes(newspaper)
-        ? current.filter((name) => name !== newspaper)
-        : [...current, newspaper],
-    );
+  const loadReadNewsStatus = useCallback(async (cardIds) => {
+    if (!cardIds.length) return;
+    try {
+      const { readCardIds = [] } = await getReadNewsStatus(cardIds);
+      setReadNewsIds((current) => new Set([...current, ...readCardIds]));
+    } catch (error) {
+      if (error.status !== 401) {
+        console.error("No se pudo consultar el estado de lectura:", error);
+      }
+    }
+  }, []);
+
+  const markNewsAsRead = useCallback(async (cardId, news) => {
+    try {
+      await markNewsAsReadRequest(cardId, news);
+      setReadNewsIds((current) => {
+        if (current.has(cardId)) return current;
+        return new Set([...current, cardId]);
+      });
+    } catch (error) {
+      if (error.status !== 401) {
+        console.error("No se pudo marcar la noticia como leída:", error);
+      }
+    }
   }, []);
 
   const value = useMemo(
@@ -73,16 +124,24 @@ export function ReadingListProvider({ children }) {
       favoriteNewspapers,
       savedNewsIds,
       favoriteNewspaperNames,
+      readNewsIds,
+      isLoading,
       toggleSavedNews,
       toggleFavoriteNewspaper,
+      loadReadNewsStatus,
+      markNewsAsRead,
     }),
     [
       savedNews,
       favoriteNewspapers,
       savedNewsIds,
       favoriteNewspaperNames,
+      readNewsIds,
+      isLoading,
       toggleSavedNews,
       toggleFavoriteNewspaper,
+      loadReadNewsStatus,
+      markNewsAsRead,
     ],
   );
 
@@ -93,6 +152,8 @@ export function ReadingListProvider({ children }) {
   );
 }
 
+// Context providers expose their hook from the same module in this project.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useReadingList() {
   const context = useContext(ReadingListContext);
   if (!context) {
