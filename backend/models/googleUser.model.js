@@ -1,6 +1,7 @@
 const supabase = require("../config/supabaseAdmin.config.js");
 
-// Guarda el perfil mínimo de Google y actualiza la última fecha de acceso.
+// Guarda el perfil mínimo sin conservar contraseñas ni tokens OAuth.
+// Actualiza la última fecha de acceso sin cambiar la primera.
 async function upsertGoogleUser({ id, email, name }) {
   const { error } = await supabase.from("google_users").upsert(
     {
