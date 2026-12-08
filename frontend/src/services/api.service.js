@@ -1,10 +1,6 @@
-const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "");
+const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "") ?? "";
 
 export async function apiRequest(path, options = {}) {
-  if (!backendUrl) {
-    throw new Error("Falta configurar VITE_BACKEND_URL");
-  }
-
   const { redirectOnUnauthorized = true, ...fetchOptions } = options;
   const headers = new Headers(fetchOptions.headers);
   if (fetchOptions.body && !headers.has("Content-Type")) {

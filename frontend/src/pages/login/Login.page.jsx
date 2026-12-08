@@ -5,7 +5,7 @@ import { apiRequest } from "../../services/api.service.js";
 import "../../styles/account-pages.scss";
 
 export default function Login() {
-  const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "");
+  const backendUrl = import.meta.env.VITE_BACKEND_URL?.replace(/\/$/, "") ?? "";
   const [form, setForm] = useState({
     identifier: "",
     password: "",
