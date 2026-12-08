@@ -5,38 +5,54 @@ Aplicación web para consultar en una sola portada noticias publicadas por vario
 ## Qué permite hacer
 
 - Consultar titulares y contenido disponible en feeds RSS de medios españoles.
-  ![alt text](image.png)
+  ![alt text](docs/readme-images/image.png)
 
 
 - Navegar por la portada general o abrir la selección de un periódico.
-![alt text](image-1.png)
+![alt text](docs/readme-images/image-1.png)
 
 
 - Marcar medios como favoritos y filtrar la portada por las preferencias de la cuenta.
-![alt text](image-2.png)
+![alt text](docs/readme-images/image-2.png)
 
 
 - Guardar artículos para volver a ellos después y registrar los artículos abiertos en el historial.
-![alt text](image-3.png)
+![alt text](docs/readme-images/image-3.png)
 
 
 - Alternar entre tema claro y oscuro; la preferencia queda asociada a la cuenta.
-  ![alt text](image-4.png)
+  ![alt text](docs/readme-images/image-4.png)
 
 
 - Crear cuenta, iniciar/cerrar sesión, recuperar contraseña y actualizar el perfil.
-  ![alt text](image-7.png)
-  ![alt text](image-6.png)
-  ![alt text](image-5.png)
-  ![alt text](image-8.png)
+  ![alt text](docs/readme-images/image-7.png)
+  ![alt text](docs/readme-images/image-6.png)
+  ![alt text](docs/readme-images/image-5.png)
+  ![alt text](docs/readme-images/image-8.png)
 
 
 - Usar la interfaz en dispositivos móviles, incluida la actualización de noticias mediante el gesto de arrastrar hacia abajo.
-![alt text](image-9.png)
-![alt text](image-10.png)
-![alt text](image-11.png)
-![alt text](image-12.png)
+![alt text](docs/readme-images/image-9.png)
+![alt text](docs/readme-images/image-10.png)
+![alt text](docs/readme-images/image-11.png)
+![alt text](docs/readme-images/image-12.png)
 
+
+## Instalar en la pantalla de inicio del móvil
+
+El Quiosco Digital se puede añadir a la pantalla de inicio y abrir como una aplicación. Abre [quiosco-digital-frontend.vercel.app](https://quiosco-digital-frontend.vercel.app) en el navegador del móvil y sigue los pasos correspondientes:
+
+- **Android (Chrome):** abre el menú ⋮ del navegador y pulsa **Instalar aplicación** o **Añadir a pantalla de inicio**. Confirma la instalación si se solicita.
+- **iPhone o iPad (Safari):** pulsa **Compartir** y selecciona **Añadir a pantalla de inicio**. Después, pulsa **Añadir**.
+
+<p align="center">
+  <img src="docs/readme-images/IMG_6013.jpg" alt="Paso 1: abrir el menú Compartir en Safari" width="32%">
+  <img src="docs/readme-images/IMG_6014.jpg" alt="Paso 2: seleccionar Añadir a pantalla de inicio" width="32%">
+  <img src="docs/readme-images/IMG_6016.jpg" alt="Paso 3: confirmar la instalación" width="32%">
+</p>
+
+
+Los nombres de las opciones pueden variar ligeramente según el navegador y su versión. Una vez instalada, encontrarás el icono de El Quiosco Digital en la pantalla de inicio y podrás abrirla en modo aplicación.
 
 El proyecto reúne metadatos y contenido disponible en las fuentes; los enlaces permiten abrir la publicación original. No sustituye a los periódicos ni a sus sistemas de suscripción.
 
