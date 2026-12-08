@@ -21,6 +21,7 @@ export default function ProfilePanel() {
   const [activeView, setActiveView] = useState("profile");
   const [profile, setProfile] = useState(null);
   const [isProfileLoading, setIsProfileLoading] = useState(true);
+  const [isProfilePasswordEditable, setIsProfilePasswordEditable] = useState(false);
   const [profileForm, setProfileForm] = useState({ username: "", email: "", currentPassword: "" });
   const [passwords, setPasswords] = useState(emptyPasswords);
   const [readNews, setReadNews] = useState({ entries: [], page: 1, total: 0, totalPages: 0, newspapers: [] });
@@ -32,6 +33,8 @@ export default function ProfilePanel() {
   const [isSaving, setIsSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [profileFormError, setProfileFormError] = useState("");
+  const [passwordFormError, setPasswordFormError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -76,13 +79,15 @@ export default function ProfilePanel() {
     setIsSaving(true);
     setNotice("");
     setErrorMessage("");
+    setProfileFormError("");
     try {
       const { profile: updatedProfile } = await updateProfile(profileForm);
       setProfile(updatedProfile);
       setProfileForm({ username: updatedProfile.username, email: updatedProfile.email, currentPassword: "" });
+      setIsProfilePasswordEditable(false);
       showResult("Tu perfil se ha actualizado.");
     } catch (error) {
-      setErrorMessage(error.message || "No se pudo actualizar el perfil");
+      setProfileFormError(error.message || "No se pudo actualizar el perfil");
     } finally {
       setIsSaving(false);
     }
@@ -93,12 +98,13 @@ export default function ProfilePanel() {
     setIsSaving(true);
     setNotice("");
     setErrorMessage("");
+    setPasswordFormError("");
     try {
       const result = await changePassword(passwords);
       setPasswords(emptyPasswords);
       showResult(result.message || "Tu contraseña se ha actualizado.");
     } catch (error) {
-      setErrorMessage(error.message || "No se pudo actualizar la contraseña");
+      setPasswordFormError(error.message || "No se pudo actualizar la contraseña");
     } finally {
       setIsSaving(false);
     }
@@ -127,6 +133,8 @@ export default function ProfilePanel() {
     if (view === "read") setIsReadLoading(true);
     setNotice("");
     setErrorMessage("");
+    setProfileFormError("");
+    setPasswordFormError("");
   }
 
   function changePage(nextPage) {
@@ -140,12 +148,12 @@ export default function ProfilePanel() {
       <header className="profile-panel__heading">
         <p className="profile-panel__eyebrow">Tu cuenta</p>
         <h1>Panel de control</h1>
-        <p>Administra tu perfil y consulta las noticias que ya has abierto.</p>
+        <p>Administra tu perfil y consulta tu historial de noticias leídas.</p>
       </header>
 
       <nav className="profile-panel__tabs" aria-label="Secciones del perfil">
         <button type="button" className={activeView === "profile" ? "is-active" : ""} aria-current={activeView === "profile" ? "page" : undefined} onClick={() => changeTab("profile")}>Administrar mi perfil</button>
-        <button type="button" className={activeView === "read" ? "is-active" : ""} aria-current={activeView === "read" ? "page" : undefined} onClick={() => changeTab("read")}>Noticias leídas</button>
+        <button type="button" className={activeView === "read" ? "is-active" : ""} aria-current={activeView === "read" ? "page" : undefined} onClick={() => changeTab("read")}>Historial</button>
       </nav>
 
       {notice && <p className="profile-panel__notice" role="status">{notice}</p>}
@@ -156,7 +164,7 @@ export default function ProfilePanel() {
           {isProfileLoading ? <p className="profile-panel__loading">Cargando perfil…</p> : profile?.canEdit ? (
             <>
               <form className="profile-panel__form" onSubmit={submitProfile}>
-                <h2>Datos de la cuenta</h2>
+                <h2>Mis datos</h2>
                 <label>
                   Nombre de usuario
                   <input value={profileForm.username} onChange={(event) => setProfileForm({ ...profileForm, username: event.target.value })} autoComplete="username" required minLength={3} maxLength={30} />
@@ -166,17 +174,20 @@ export default function ProfilePanel() {
                   <input type="email" value={profileForm.email} onChange={(event) => setProfileForm({ ...profileForm, email: event.target.value })} autoComplete="email" required />
                 </label>
                 <label>
-                  Contraseña actual para confirmar los cambios
-                  <input type="password" value={profileForm.currentPassword} onChange={(event) => setProfileForm({ ...profileForm, currentPassword: event.target.value })} autoComplete="current-password" required />
+                  Confirma con tu contraseña para guardar los cambios
+                  <input type="password" name="profile-change-confirmation" value={profileForm.currentPassword} aria-invalid={Boolean(profileFormError)} aria-describedby={profileFormError ? "profile-form-error" : undefined} onChange={(event) => { setProfileForm({ ...profileForm, currentPassword: event.target.value }); setProfileFormError(""); }} autoComplete="new-password" readOnly={!isProfilePasswordEditable} onFocus={() => setIsProfilePasswordEditable(true)} required />
                 </label>
-                <button type="submit" disabled={isSaving}>{isSaving ? "Guardando…" : "Guardar perfil"}</button>
+                <div className="profile-panel__form-actions">
+                  <button type="submit" disabled={isSaving}>{isSaving ? "Guardando…" : "Guardar cambios"}</button>
+                  {profileFormError && <span className="profile-panel__field-error" id="profile-form-error" role="alert">{profileFormError}</span>}
+                </div>
               </form>
 
               <form className="profile-panel__form" onSubmit={submitPassword}>
                 <h2>Cambiar contraseña</h2>
                 <label>
                   Contraseña actual
-                  <input type="password" value={passwords.currentPassword} onChange={(event) => setPasswords({ ...passwords, currentPassword: event.target.value })} autoComplete="current-password" required />
+                  <input type="password" value={passwords.currentPassword} aria-invalid={Boolean(passwordFormError && passwordFormError.toLowerCase().includes("actual"))} aria-describedby={passwordFormError && passwordFormError.toLowerCase().includes("actual") ? "password-form-error" : undefined} onChange={(event) => { setPasswords({ ...passwords, currentPassword: event.target.value }); setPasswordFormError(""); }} autoComplete="current-password" required />
                 </label>
                 <label>
                   Nueva contraseña
@@ -184,9 +195,12 @@ export default function ProfilePanel() {
                 </label>
                 <label>
                   Repite la nueva contraseña
-                  <input type="password" value={passwords.confirmPassword} onChange={(event) => setPasswords({ ...passwords, confirmPassword: event.target.value })} autoComplete="new-password" required minLength={8} />
+                  <input type="password" value={passwords.confirmPassword} aria-invalid={Boolean(passwordFormError && !passwordFormError.toLowerCase().includes("actual"))} aria-describedby={passwordFormError && !passwordFormError.toLowerCase().includes("actual") ? "password-form-error" : undefined} onChange={(event) => { setPasswords({ ...passwords, confirmPassword: event.target.value }); setPasswordFormError(""); }} autoComplete="new-password" required minLength={8} />
                 </label>
-                <button type="submit" disabled={isSaving}>{isSaving ? "Guardando…" : "Cambiar contraseña"}</button>
+                <div className="profile-panel__form-actions">
+                  <button type="submit" disabled={isSaving}>{isSaving ? "Guardando…" : "Cambiar contraseña"}</button>
+                  {passwordFormError && <span className="profile-panel__field-error" id="password-form-error" role="alert">{passwordFormError}</span>}
+                </div>
               </form>
             </>
           ) : profile?.provider === "google" ? (
@@ -202,7 +216,7 @@ export default function ProfilePanel() {
           <div className="profile-panel__read-heading">
             <div>
               <h2>Noticias leídas</h2>
-              <p>{readNews.total} {readNews.total === 1 ? "noticia abierta" : "noticias abiertas"}</p>
+              <p>{readNews.total} {readNews.total === 1 ? "noticia" : "noticias"}</p>
             </div>
             <label>
               Periódico

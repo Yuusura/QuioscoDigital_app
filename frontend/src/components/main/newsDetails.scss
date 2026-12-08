@@ -138,6 +138,10 @@
   }
 
   &__read-status {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 5px 9px;
     border: 1px solid var(--paper-deep);
     border-radius: 999px;
@@ -146,6 +150,13 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  &__read-checks {
+    color: #8bcf9b;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1;
   }
 
   &__action {
@@ -192,7 +203,7 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    margin-top: 13px;
+    margin-top: 0;
     padding: 0;
     border: 0;
     color: var(--accent);
@@ -222,6 +233,14 @@
       outline: 2px solid var(--accent);
       outline-offset: 4px;
     }
+  }
+
+  &__read-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
   }
 
   &__body {

@@ -132,18 +132,25 @@ function NewsDetails({
           <span aria-hidden="true">{isSaved ? "✓" : "＋"}</span>
           {isSaved ? "Guardada para más tarde" : "Guardar para más tarde"}
         </button>
-        {isRead && <span className="news-card__read-status">Leída</span>}
       </div>
 
-      <button
-        className="news-card__toggle"
-        type="button"
-        aria-expanded={expanded}
-        onClick={() => onToggle(cardId, oneNew)}
-      >
-        {expanded ? "Cerrar noticia" : isRead ? "Volver a leer" : "Leer noticia completa"}
-        <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-      </button>
+      <div className="news-card__read-row">
+        <button
+          className="news-card__toggle"
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => onToggle(cardId, oneNew)}
+        >
+          {expanded ? "Cerrar noticia" : isRead ? "Volver a leer" : "Leer noticia completa"}
+          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
+        {isRead && (
+          <span className="news-card__read-status">
+            <span className="news-card__read-checks" aria-hidden="true">✓</span>
+            Leída
+          </span>
+        )}
+      </div>
 
       {expanded && (
         <section className="news-card__body" aria-label="Noticia completa">
@@ -160,7 +167,7 @@ function NewsDetails({
               target="_blank"
               rel="noreferrer"
             >
-              Leer en {oneNew.source || "el periódico original"}
+              Ir a noticia original en {oneNew.source || "el periódico original"}
               <span aria-hidden="true"> ↗</span>
             </a>
           )}

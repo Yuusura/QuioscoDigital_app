@@ -62,16 +62,27 @@ export function getProfile() {
   return apiRequest("/api/me/profile");
 }
 
-export function updateProfile(profile) {
-  return apiRequest("/api/me/profile", {
+function sendProfileMutation(path, body) {
+  return apiRequest(path, {
     method: "PUT",
-    body: JSON.stringify(profile),
+    body: JSON.stringify(body),
+    redirectOnUnauthorized: false,
+  }).catch((error) => {
+    if (
+      error.status === 401 &&
+      ["AUTH_REQUIRED", "INVALID_SESSION"].includes(error.message) &&
+      window.location.pathname !== "/login"
+    ) {
+      window.location.assign("/login");
+    }
+    throw error;
   });
 }
 
+export function updateProfile(profile) {
+  return sendProfileMutation("/api/me/profile", profile);
+}
+
 export function changePassword(passwords) {
-  return apiRequest("/api/me/profile/password", {
-    method: "PUT",
-    body: JSON.stringify(passwords),
-  });
+  return sendProfileMutation("/api/me/profile/password", passwords);
 }

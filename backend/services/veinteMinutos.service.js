@@ -13,7 +13,7 @@ async function feedVeinteMinutos() {
 
   return feed.items.map((item) =>
     feedFormated(item, {
-      source: "20 minutos",
+      source: "20 MINUTOS",
       logo: `${process.env.BACKEND_PUBLIC_URL}/assets/veinte-minutos-logo-png-transparent.png`,
     }),
   );

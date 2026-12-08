@@ -17,13 +17,20 @@
     margin-bottom: 8px;
   }
 
-  &__actions {
+  &__theme,
+  &__profile {
     position: absolute;
     top: 0;
-    right: 0;
     display: flex;
     align-items: center;
-    gap: 7px;
+  }
+
+  &__theme {
+    left: 0;
+  }
+
+  &__profile {
+    right: 0;
   }
 
   &__edition {

@@ -10,8 +10,10 @@ export default function Header() {
       <div className="site-header__inner">
         <div className="site-header__topline">
           <p className="site-header__edition">Actualidad · Edición digital</p>
-          <span className="site-header__actions">
+          <span className="site-header__theme">
             <ThemeToggle />
+          </span>
+          <span className="site-header__profile">
             <ProfileMenu />
           </span>
         </div>

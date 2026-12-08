@@ -10,7 +10,7 @@ const availableNewspapers = [
   "EL PAÍS",
   "EL MUNDO",
   "LA VANGUARDIA",
-  "20 minutos",
+  "20 MINUTOS",
 ];
 
 function getUserId(req, res) {
