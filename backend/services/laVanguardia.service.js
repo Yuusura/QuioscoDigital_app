@@ -1,24 +1,21 @@
 const Parser = require("rss-parser");
-const parser = new Parser();
+const { feedFormated } = require("./newsContent.service.js");
+const parser = new Parser({
+  customFields: {
+    item: [["media:content", "media:content", { keepArray: true }]],
+  },
+});
 
 const url = "https://www.lavanguardia.com/rss/home.xml";
 
 async function feedLaVanguardia() {
-    const feed = await parser.parseURL(url);
-
-    console.log(feed.items);
-
-    return feed.items.map((item) => ({
-        id: item.guid || item.link,
-        source: "LA VANGUARDIA",
-        date: item.pubDate ?? "",
-        author: item.creator ?? "",
-        title: (item.title ?? ""),
-        description: item.contentSnippet ?? "",
-        content: item["content:encoded"] ?? "",
-        url: item.link ?? "",
-    }));
+  const feed = await parser.parseURL(url); // Traducción de XML a JSON
+  return feed.items.map((item) =>
+    feedFormated(item, {
+      source: "LA VANGUARDIA",
+      logo: `${process.env.BACKEND_PUBLIC_URL}/assets/la-vanguardia-logo-png-transparent.png`,
+    }),
+  );
 }
-
 
 module.exports = { feedLaVanguardia };

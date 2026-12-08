@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --paper: #f5f1e7;
+  --paper-deep: #ebe4d5;
+  --surface: #fbf9f4;
+  --ink: #24231f;
+  --muted: #6f6b61;
+  --rule: #27251f;
+  --accent: #8d2d20;
+  --accent-hover: #5f1c15;
+  --text-secondary: #48463f;
+  --content-text: #302f2a;
+  --action-text: #4a473f;
+  --action-border-active: #c8b7a4;
+  --action-bg-active: #eee5d7;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #191917;
+  --paper-deep: #302e29;
+  --surface: #22211d;
+  --ink: #f1ede4;
+  --muted: #aaa59b;
+  --rule: #59554c;
+  --accent: #e0a08b;
+  --accent-hover: #f0b49f;
+  --text-secondary: #c9c3b8;
+  --content-text: #e0dbd1;
+  --action-text: #d3cdc2;
+  --action-border-active: #806459;
+  --action-bg-active: #392b27;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  width: min(100% - 32px, 920px);
+  margin: 0 auto;
+  flex: 1;
+}
+
+.news-feed {
+  width: 100%;
+  padding: 10px 0 42px;
+}
+
+.news-feed > div:first-child .news-card {
+  border-top: 2px solid var(--rule);
+}
+
+.loading-state {
+  min-height: 45vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.loading-state::before {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  border: 2px solid var(--paper-deep);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  content: "";
+  animation: newspaper-spin 750ms linear infinite;
+}
+
+@keyframes newspaper-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 760px) {
+  .app-content {
+    width: min(100% - 64px, 920px);
+  }
+
+  .news-feed {
+    padding-top: 28px;
+  }
+}

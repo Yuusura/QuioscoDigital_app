@@ -1,23 +1,22 @@
 const Parser = require("rss-parser");
-const parser = new Parser();
+const { feedFormated } = require("./newsContent.service.js");
+const parser = new Parser({
+  customFields: {
+    item: [["media:content", "media:content", { keepArray: true }]],
+  },
+});
 
 const url = "https://www.abc.es/rss/2.0/portada/";
 
 async function feedABC() {
-    const feed = await parser.parseURL(url);
+  const feed = await parser.parseURL(url);
 
-    console.log(feed.items);
-
-    return feed.items.map((item) => ({
-        id: item.guid || item.link,
-        source: "ABC",
-        date: item.pubDate ?? "",
-        author: item.creator ?? "",
-        title: item.title ?? "",
-        // description: no hay,
-        content: item.contentSnippet ?? "",
-        url: item.link ?? "",
-    }));
+  return feed.items.map((item) =>
+    feedFormated(item, {
+      source: "ABC",
+      logo: `${process.env.BACKEND_PUBLIC_URL}/assets/abc-logo-png-transparent.png`,
+    }),
+  );
 }
 
 module.exports = { feedABC };
