@@ -1,34 +1,40 @@
-const express = require('express');
-const app = express()
-const port = 3000
+const express = require("express");
+const app = express();
 require("dotenv").config();
+const port = process.env.PORT || 3000;
+const cors = require("cors");
+const cookieParser = require("cookie-parser");
+const frontendUrl = process.env.FRONTEND_URL;
 
-const supabaseRouter = require("./routes/bbddSupabase.route.js");
+if (!frontendUrl) {
+  throw new Error("Falta FRONTEND_URL en el .env del backend");
+}
+
+const passport = require("passport");
+require("./google/google.auth.js");
+
 const { connectMongo } = require("./config/bbddMongoAtlas.config.js");
-const mongoRouter = require("./routes/bbddMongoAtlas.route.js");
+const path = require("node:path");
 
-const elPaisRouter = require("./routes/elPais.route.js");
-const elMundoRouter = require("./routes/elMundo.route.js");
-const elDiarioRouter = require("./routes/elDiario.route.js");
-const abcRouter = require("./routes/abc.route.js");
-const laVanguardiaRouter = require("./routes/laVanguardia.route.js");
-const veinteMinutosRouter = require("./routes/veinteMinutos.route.js");
+const newspapersRouter = require("./routes/allNewspaper.route.js");
+const authRouter = require("./routes/auth.route.js");
+const userDataRouter = require("./routes/userData.route.js");
 
+app.use(cookieParser());
 app.use(express.json());
-app.use("/api/mongo", mongoRouter);
-app.use("/api/supabase", supabaseRouter);
-app.use("/api/elpais", elPaisRouter);
-app.use("/api/elmundo", elMundoRouter);
-app.use("/api/eldiario", elDiarioRouter);
-app.use("/api/abc", abcRouter);
-app.use("/api/lavanguardia", laVanguardiaRouter);
-app.use("/api/veinteminutos", veinteMinutosRouter);
+
+app.use(cors({ origin: frontendUrl, credentials: true }));
+app.use("/assets", express.static(path.join(__dirname, "assets"))); //logo
+app.use("/api/me", userDataRouter);
+app.use("/api/", newspapersRouter);
+app.use(passport.initialize());
+app.use("/auth/", authRouter);
 
 
 connectMongo()
   .then(() => {
     app.listen(port, () => {
-      console.log(`APP disponible en http://localhost:${port}`);
+      console.log(`APP disponible en el puerto ${port}`);
     });
   })
   .catch((error) => {

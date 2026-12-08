@@ -1,23 +1,24 @@
 const Parser = require("rss-parser");
-const parser = new Parser();
+const { feedFormated } = require("./newsContent.service.js");
 
-const url = "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ultimas-noticias/portada";
+const parser = new Parser({
+  customFields: {
+    item: [["media:content", "media:content", { keepArray: true }]],
+  },
+});
+
+const url =
+  "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ultimas-noticias/portada";
 
 async function feedElPais() {
-    const feed = await parser.parseURL(url);
+  const feed = await parser.parseURL(url);
 
-    console.log(feed.items[1]);
-
-    return feed.items.map((item) => ({
-        id: item.guid || item.link,
-        source: "EL PAÍS",
-        date: item.pubDate ?? "",
-        author: item.creator ?? "",
-        title: item.title ?? "",
-        description: item.contentSnippet ?? "",
-        content: item["content:encodedSnippet"] ?? "",
-        url: item.link ?? "",
-    }));
+  return feed.items.map((item) =>
+    feedFormated(item, {
+      source: "EL PAÍS",
+      logo: `${process.env.BACKEND_PUBLIC_URL}/assets/el-pais-logo-png-transparent.png`,
+    }),
+  );
 }
 
 module.exports = { feedElPais };

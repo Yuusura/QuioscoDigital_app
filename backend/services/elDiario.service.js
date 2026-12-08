@@ -1,23 +1,22 @@
 const Parser = require("rss-parser");
-const parser = new Parser();
+const { feedFormated } = require("./newsContent.service.js");
+const parser = new Parser({
+  customFields: {
+    item: [["media:content", "media:content", { keepArray: true }]],
+  },
+});
 
 const url = "https://www.eldiario.es/rss/";
 
 async function feedElDiario() {
-    const feed = await parser.parseURL(url);
+  const feed = await parser.parseURL(url);
 
-    console.log(feed.items);
-
-    return feed.items.map((item) => ({
-        id: item.guid || item.link,
-        source: "EL DIARIO",
-        date: item.pubDate ?? "",
-        author: item.creator ?? "",
-        title: item.title ?? "",
-        // description: no hay,
-        content: item.contentSnippet ?? "",
-        url: item.link ?? "",
-    }));
+  return feed.items.map((item) =>
+    feedFormated(item, {
+      source: "EL DIARIO",
+      logo: `${process.env.BACKEND_PUBLIC_URL}/assets/el-diario-logo-png-transparent.png`,
+    }),
+  );
 }
 
 module.exports = { feedElDiario };

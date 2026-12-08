@@ -1,23 +1,22 @@
 const Parser = require("rss-parser");
-const parser = new Parser();
+const { feedFormated } = require("./newsContent.service.js");
+const parser = new Parser({
+  customFields: {
+    item: [["media:content", "media:content", { keepArray: true }]],
+  },
+});
 
 const url = "https://www.elmundo.es/rss/googlenews/portada.xml";
 
 async function feedElMundo() {
     const feed = await parser.parseURL(url);
 
-    console.log(feed.items);
-
-    return feed.items.map((item) => ({
-        id: item.guid || item.link,
-        source: "EL MUNDO",
-        date: item.pubDate ?? "",
-        author: item.creator ?? "",
-        title: item.title ?? "",
-        description: item.contentSnippet ?? "",
-        content: item["content:encodedSnippet"] ?? "",
-        url: item.link ?? "",
-    }));
+  return feed.items.map((item) =>
+    feedFormated(item, {
+      source: "EL MUNDO",
+      logo: `${process.env.BACKEND_PUBLIC_URL}/assets/el-mundo-logo-png-transparent.png`,
+    }),
+  );
 }
 
 module.exports = { feedElMundo };
