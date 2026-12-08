@@ -35,7 +35,7 @@ El Quiosco Digital está desplegado en Vercel. Puedes acceder desde [quiosco-dig
   ![alt text](docs/readme-images/image-8.png)
 
 - Enviar sugerencias desde el perfil; se guardan en MongoDB junto con la cuenta y la fecha de envío.
-
+![Sugerencias en el perfil](docs/readme-images/profile-suggestions.png)
 
 - Usar la interfaz en dispositivos móviles, incluida la actualización de noticias mediante el gesto de arrastrar hacia abajo.
 ![alt text](docs/readme-images/image-9.png)
