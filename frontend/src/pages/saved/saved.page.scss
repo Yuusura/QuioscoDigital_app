@@ -33,11 +33,32 @@
   }
 
   &__empty {
-    margin: 0;
-    color: var(--muted);
-    font-family: var(--serif);
-    font-size: 0.98rem;
-    line-height: 1.55;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 46px 8px 60px;
+    text-align: center;
+
+    p {
+      margin: 12px auto 18px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    a {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 15px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      color: var(--paper);
+      background: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
   }
 }
 
@@ -51,6 +72,10 @@
 
     &__news {
       padding-top: 24px;
+    }
+
+    &__empty {
+      padding-top: 70px;
     }
   }
 }

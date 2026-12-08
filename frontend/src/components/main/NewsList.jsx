@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import NewsDetails from "./NewsDetails";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
 
@@ -13,6 +13,9 @@ export default function NewsList({ news }) {
     favoriteNewspaperNames,
     toggleSavedNews,
     toggleFavoriteNewspaper,
+    readNewsIds,
+    loadReadNewsStatus,
+    markNewsAsRead,
   } = useReadingList();
   const [expandedNewsId, setExpandedNewsId] = useState(null);
   const expandedNewsIdRef = useRef(null);
@@ -31,12 +34,18 @@ export default function NewsList({ news }) {
     });
   }, [news]);
 
-  const toggleNews = useCallback((id) => {
+  useEffect(() => {
+    loadReadNewsStatus(uniqueNews.slice(0, 500).map(getCardId));
+  }, [uniqueNews, loadReadNewsStatus]);
+
+  const toggleNews = useCallback((id, oneNew) => {
     if (expandedNewsIdRef.current === id) {
       expandedNewsIdRef.current = null;
       setExpandedNewsId(null);
       return;
     }
+
+    void markNewsAsRead(id, oneNew);
 
     const element = newsRefs.current[id];
     pendingScrollCompensation.current = element
@@ -45,7 +54,7 @@ export default function NewsList({ news }) {
 
     expandedNewsIdRef.current = id;
     setExpandedNewsId(id);
-  }, []);
+  }, [markNewsAsRead]);
 
   useLayoutEffect(() => {
     const pending = pendingScrollCompensation.current;
@@ -78,6 +87,7 @@ export default function NewsList({ news }) {
           onToggle={toggleNews}
           isSaved={savedNewsIds.has(cardId)}
           isFavorite={favoriteNewspaperNames.has(oneNew.source)}
+          isRead={readNewsIds.has(cardId)}
           onSaveToggle={toggleSavedNews}
           onFavoriteToggle={toggleFavoriteNewspaper}
         />

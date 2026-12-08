@@ -15,16 +15,30 @@ export default function Home() {
   const [visitedTabs, setVisitedTabs] = useState(() => new Set([0]));
   const [selectedFavorite, setSelectedFavorite] = useState(allFavoritesOption);
   const carouselRef = useRef(null);
-  const { favoriteNewspapers } = useReadingList();
+  const { favoriteNewspapers, isLoading: isUserDataLoading } = useReadingList();
+
+  const fetchNews = useCallback(() => loadNews(), []);
 
   const refreshNews = useCallback(async () => {
-    const data = await loadNews();
+    const data = await fetchNews();
     if (Array.isArray(data)) setNews(data);
-  }, []);
+  }, [fetchNews]);
 
   useEffect(() => {
-    refreshNews().finally(() => setLoading(false));
-  }, [refreshNews]);
+    let cancelled = false;
+
+    fetchNews()
+      .then((data) => {
+        if (!cancelled && Array.isArray(data)) setNews(data);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchNews]);
 
   usePullToRefresh(refreshNews);
 
@@ -114,6 +128,8 @@ export default function Home() {
         >
           {!visitedTabs.has(1) ? null : loading ? (
             <div className="loading-state" role="status">Cargando noticias…</div>
+          ) : isUserDataLoading ? (
+            <div className="loading-state" role="status">Cargando tus preferencias…</div>
           ) : favoriteNewspapers.length > 0 ? (
             <>
               <div className="home-page__sources" aria-label="Filtra las noticias por periódico favorito">
@@ -142,7 +158,7 @@ export default function Home() {
           ) : (
             <div className="home-page__empty">
               <h2>Aún no tienes periódicos favoritos</h2>
-              <p>Guarda uno desde una tarjeta para tenerlo a mano aquí.</p>
+              <p>Guarda tus periódicos favoritos y tenlos siempre a mano.</p>
               <button type="button" onClick={() => selectTab(0)}>
                 Explorar todos los periódicos
               </button>

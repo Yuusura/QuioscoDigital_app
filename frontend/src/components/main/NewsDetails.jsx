@@ -36,6 +36,7 @@ function NewsDetails({
   onToggle,
   isSaved,
   isFavorite,
+  isRead,
   onSaveToggle,
   onFavoriteToggle,
 }) {
@@ -87,6 +88,17 @@ function NewsDetails({
         <p className="news-card__summary">{oneNew.description}</p>
       )}
 
+      {expanded && oneNew.image && (
+        <figure className="news-card__image">
+          <img
+            src={oneNew.image}
+            alt={oneNew.title ? `Imagen de ${oneNew.title}` : ""}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      )}
+
       <p className="news-card__byline">
         <span className="news-card__section">{oneNew.source}</span>
         <span aria-hidden="true">·</span>
@@ -120,15 +132,16 @@ function NewsDetails({
           <span aria-hidden="true">{isSaved ? "✓" : "＋"}</span>
           {isSaved ? "Guardada para más tarde" : "Guardar para más tarde"}
         </button>
+        {isRead && <span className="news-card__read-status">Leída</span>}
       </div>
 
       <button
         className="news-card__toggle"
         type="button"
         aria-expanded={expanded}
-        onClick={() => onToggle(cardId)}
+        onClick={() => onToggle(cardId, oneNew)}
       >
-        {expanded ? "Cerrar noticia" : "Leer noticia completa"}
+        {expanded ? "Cerrar noticia" : isRead ? "Volver a leer" : "Leer noticia completa"}
         <span aria-hidden="true">{expanded ? "−" : "+"}</span>
       </button>
 

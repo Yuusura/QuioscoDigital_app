@@ -1,9 +1,10 @@
 import NewsList from "../../components/main/NewsList";
 import { useReadingList } from "../../context/ReadingListContext.jsx";
+import { Link } from "react-router";
 import "./saved.page.scss";
 
 export default function Saved() {
-  const { savedNews } = useReadingList();
+  const { savedNews, isLoading } = useReadingList();
 
   return (
     <main className="saved-page">
@@ -13,12 +14,15 @@ export default function Saved() {
       </header>
 
       <section className="saved-page__news" aria-label="Noticias para leer más tarde">
-        {savedNews.length > 0 ? (
+        {isLoading ? (
+          <div className="loading-state" role="status">Cargando tus noticias guardadas…</div>
+        ) : savedNews.length > 0 ? (
           <NewsList news={savedNews.map((entry) => entry.news)} />
         ) : (
-          <p className="saved-page__empty">
-            Guarda aquí las noticias que no quieres perderte. Léelas cuando quieras.
-          </p>
+          <div className="saved-page__empty">
+            <p>Guarda aquí las noticias que no quieres perderte. Léelas cuando quieras.</p>
+            <Link to="/">Explorar todas las noticias</Link>
+          </div>
         )}
       </section>
     </main>

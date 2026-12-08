@@ -14,9 +14,11 @@ const feeds = {
   "veinte-minutos": feedVeinteMinutos,
 };
 
-async function getAllNewspapers(req, res) { //Trae las noticias de todos los periódicos
+async function getAllNewspapers(req, res) {
+  //Trae las noticias de TODOS los periódicos
   try {
-    const results = await Promise.allSettled( // Espera a que se carguen todos los feeds (las apis)
+    const results = await Promise.allSettled(
+      // Espera a que se carguen todos los feeds (las apis)
       Object.values(feeds).map((feed) => feed()), // Se queda solamente con el "valor" del objeto
     );
 
@@ -34,9 +36,10 @@ async function getAllNewspapers(req, res) { //Trae las noticias de todos los per
   }
 }
 
-async function getSingleNewspaper(req, res) { //Trae las noticias de un solo periódico
+async function getSingleNewspaper(req, res) {
+  //Trae las noticias de UN SOLO periódico
   const newspaperName = req.params.newspaperName;
-  
+
   try {
     const feed = feeds[newspaperName];
 
@@ -46,8 +49,8 @@ async function getSingleNewspaper(req, res) { //Trae las noticias de un solo per
 
     const news = await feed();
     news
-    .filter((item) => new Date(item.date) <= new Date())
-    .sort((a, b) => new Date(b.date) - new Date(a.date));
+      .filter((item) => new Date(item.date) <= new Date())
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
 
     return res.json(news);
   } catch (error) {
