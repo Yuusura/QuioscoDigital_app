@@ -201,6 +201,10 @@ Requisitos: Node.js compatible con las versiones declaradas por las dependencias
 - Backend: `npm run dev`, `npm start`.
 - Frontend: `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`.
 
+## Despliegue
+
+Vercel despliega automáticamente desde la rama `main` del repositorio. El proyecto `quiosco-digital-frontend` utiliza la carpeta `frontend` y `quiosco-digital-backend` utiliza `backend`; ambos proyectos generan un deployment de producción cuando reciben un cambio en `main`.
+
 ## Seguridad y privacidad
 
 - Nunca publiques `.env` ni incluyas secretos en el frontend.
