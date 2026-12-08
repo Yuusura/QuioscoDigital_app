@@ -2,6 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/api",
+      "destination": "https://quiosco-digital-backend.vercel.app/api/"
+    },
+    {
+      "source": "/api/",
+      "destination": "https://quiosco-digital-backend.vercel.app/api/"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://quiosco-digital-backend.vercel.app/api/:path*"
     },
