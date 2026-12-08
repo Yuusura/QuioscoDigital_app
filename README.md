@@ -2,6 +2,10 @@
 
 Aplicación web para consultar en una sola portada noticias publicadas por varios periódicos españoles, personalizar la selección de medios y conservar noticias para leerlas más tarde. Cada persona puede crear una cuenta, iniciar sesión con correo y contraseña o con Google, gestionar su perfil y consultar su historial de lectura.
 
+## Aplicación en producción
+
+El Quiosco Digital está desplegado en Vercel. Puedes acceder desde [quiosco-digital-frontend.vercel.app](https://quiosco-digital-frontend.vercel.app). Los cambios que llegan a `main` despliegan automáticamente el frontend y el backend.
+
 ## Qué permite hacer
 
 - Consultar titulares y contenido disponible en feeds RSS de medios españoles.
@@ -200,10 +204,6 @@ Requisitos: Node.js compatible con las versiones declaradas por las dependencias
 
 - Backend: `npm run dev`, `npm start`.
 - Frontend: `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`.
-
-## Despliegue
-
-Vercel despliega automáticamente desde la rama `main` del repositorio. El proyecto `quiosco-digital-frontend` utiliza la carpeta `frontend` y `quiosco-digital-backend` utiliza `backend`; ambos proyectos generan un deployment de producción cuando reciben un cambio en `main`.
 
 ## Seguridad y privacidad
 
