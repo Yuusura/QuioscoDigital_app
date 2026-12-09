@@ -9,7 +9,6 @@ El Quiosco Digital está desplegado en Vercel. Puedes acceder desde [quiosco-dig
 ## Qué permite hacer
 
 - Consultar titulares y contenido disponible en feeds RSS de medios españoles.
-  ![alt text](docs/readme-images/image.png)
   ![Vista detallada de una noticia](docs/readme-images/news-detail.png)
 
 
