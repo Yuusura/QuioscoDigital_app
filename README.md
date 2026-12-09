@@ -1,6 +1,8 @@
 # El Quiosco Digital
 
 Aplicación web para consultar en una sola portada noticias publicadas por varios periódicos españoles, personalizar la selección de medios y conservar noticias para leerlas más tarde. Cada persona puede crear una cuenta, iniciar sesión con correo y contraseña o con Google, gestionar su perfil y consultar su historial de lectura.
+<img width="932" height="962" alt="image" src="https://github.com/user-attachments/assets/97fe0582-34c3-4338-ba30-006dd62d8931" />
+
 
 ## Aplicación en producción
 
