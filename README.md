@@ -134,6 +134,8 @@ Los scripts de `backend/sql/` crean estas tablas:
 | `user_favorite_newspapers` | `user_id`, `newspaper_name`, `created_at` | Medios favoritos; la clave compuesta evita guardar el mismo medio dos veces por usuario. |
 
 `user_preferences` y `user_favorite_newspapers` tienen claves de usuario en texto para admitir tanto los UUID propios como identificadores de perfiles Google. Las tablas tienen RLS habilitado; la API utiliza la clave de servicio exclusivamente en el servidor.
+![alt text](docs/readme-images/image.png)
+
 
 ### MongoDB Atlas
 
@@ -144,6 +146,8 @@ La base configurada en `MONGODB_DB` contiene:
 - `user_suggestions`: sugerencias con `userId`, nombre de usuario, correo, proveedor de inicio de sesión, `title`, `description` y `createdAt`.
 
 Las noticias provienen de feeds externos y no se guardan en una tabla central. La aplicación conserva en MongoDB la copia necesaria para la lista de lectura y los datos resumidos del historial.
+
+![alt text](docs/readme-images/imageMongoSchema.png)
 
 ## API HTTP
 
